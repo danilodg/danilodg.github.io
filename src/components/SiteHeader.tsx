@@ -1,8 +1,9 @@
-﻿import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 
 import { FolderKanban, House, Mail, Monitor, MoonStar, Sparkles, SunMedium } from 'lucide-react'
 import type { Language, SiteContent } from '../content'
+import { BrandMark } from './BrandMark'
 
 type Theme = 'dark' | 'light'
 type ThemeMode = Theme | 'system'
@@ -35,20 +36,6 @@ function ThemeIcon({ effectiveTheme, themeMode }: Pick<SiteHeaderProps, 'effecti
   }
 
   return <SunMedium className="h-5 w-5" strokeWidth={1.8} />
-}
-
-function BrandMark({ sizeClass }: { sizeClass: string }) {
-  return (
-    <span
-      aria-hidden="true"
-      className={[
-        'inline-flex items-center justify-center rounded-[14px] border border-white/20 bg-[image:var(--button-gradient)] text-white shadow-[0_0_22px_var(--accent-shadow)]',
-        sizeClass,
-      ].join(' ')}
-    >
-      <span className="font-[Space_Grotesk,Trebuchet_MS,sans-serif] text-[0.78rem] font-bold tracking-[0.08em]">DP</span>
-    </span>
-  )
 }
 
 function LanguageSelect({ content, language, onSelectLanguage, compact = false }: Pick<SiteHeaderProps, 'content' | 'language' | 'onSelectLanguage'> & { compact?: boolean }) {
@@ -388,7 +375,9 @@ export function SiteHeader({ content, effectiveTheme, language, themeMode, onSel
             href="#inicio"
           >
             <span className="flex h-16 w-16 shrink-0 items-center justify-center">
-              <BrandMark sizeClass="h-11 w-11" />
+              <span aria-hidden="true" className="inline-flex h-11 w-11 items-center justify-center">
+                <BrandMark className="h-9 w-9 drop-shadow-[0_0_14px_var(--accent-shadow)]" />
+              </span>
             </span>
             <span className="min-w-max whitespace-nowrap pr-6 opacity-100">
               <strong className="block whitespace-nowrap text-[0.95rem] font-semibold">Danilo Pontes</strong>
@@ -444,7 +433,9 @@ export function SiteHeader({ content, effectiveTheme, language, themeMode, onSel
         <div className="fixed top-3 z-30 left-1/2 -translate-x-1/2 w-[calc(100%-1.5rem)] max-w-[calc(1280px-1.5rem)] pointer-events-none">
           <div className="pointer-events-auto flex items-center justify-between gap-3 rounded-[26px] border border-[color:var(--nav-border)] bg-[var(--nav-bg)] px-4 py-3 shadow-[0_18px_46px_rgba(0,0,0,0.16)] [view-transition-name:none]">
           <a className="inline-flex min-w-0 flex-1 items-center gap-3 text-[color:var(--text-main)] no-underline" href="#inicio">
-            <BrandMark sizeClass="h-10 w-10 shrink-0" />
+            <span aria-hidden="true" className="inline-flex h-10 w-10 shrink-0 items-center justify-center">
+              <BrandMark className="h-8 w-8 drop-shadow-[0_0_12px_var(--accent-shadow)]" />
+            </span>
             <span className="min-w-0 pr-1">
               <strong className="block text-sm font-semibold">Danilo Pontes</strong>
               <span className="block truncate text-[0.68rem] uppercase tracking-[0.14em] text-[color:var(--text-muted)]">
