@@ -1,8 +1,10 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { Button, GlassPanel, SectionLabel } from 'auralith-ui'
 
 import type { Language, SiteContent } from '../content'
 import { technologies } from '../content'
+import { buildWhatsAppUrl } from '../contact'
+import { WhatsAppIcon } from './icons'
 import { AnalyticsPreview } from './hero/AnalyticsPreview'
 import { CodePreview } from './hero/CodePreview'
 import { RevenuePreview } from './hero/RevenuePreview'
@@ -135,7 +137,7 @@ export function HeroSection({ content, language, reducedEffects = false }: HeroS
               <SectionLabel>{content.hero.label}</SectionLabel>
             </div>
             <h1 className="mt-4 [font-family:Space_Grotesk,Trebuchet_MS,sans-serif] text-[clamp(2rem,9vw,4.8rem)] font-bold leading-[0.98] tracking-[-0.02em] text-[color:var(--text-main)] sm:tracking-[-0.03em]">
-              Danilo Gomes
+              Danilo Pontes
             </h1>
             <p className="mt-3 text-[clamp(1.18rem,5vw,2.3rem)] text-[color:var(--text-main)]">
               {content.hero.role}
@@ -148,7 +150,13 @@ export function HeroSection({ content, language, reducedEffects = false }: HeroS
               <Button onClick={() => jumpTo('projetos')} type="button">
                 {content.hero.primaryCta}
               </Button>
-              <Button onClick={() => jumpTo('contato')} type="button" variant="secondary">
+              <Button
+                className="[&>span]:inline-flex [&>span]:items-center [&>span]:gap-2"
+                onClick={() => window.open(buildWhatsAppUrl(content.contact.whatsappMessage), '_blank', 'noopener,noreferrer')}
+                type="button"
+                variant="secondary"
+              >
+                <WhatsAppIcon />
                 {content.hero.secondaryCta}
               </Button>
               <Button

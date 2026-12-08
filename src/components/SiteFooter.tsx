@@ -1,8 +1,13 @@
 import { GlassPanel, SectionLabel } from 'auralith-ui'
 
 import type { SiteContent } from '../content'
+import { buildWhatsAppUrl } from '../contact'
+import { MailIcon, WhatsAppIcon } from './icons'
 
-const contactEmail = import.meta.env.VITE_CONTACT_EMAIL?.trim() || 'danilo.gomes.dg91@gmail.com'
+const publicEmail = import.meta.env.VITE_PUBLIC_EMAIL?.trim() || 'danilo.gomes.dg91@gmail.com'
+
+const linkClass =
+  'flex items-center gap-3 rounded-[10px] border border-[color:var(--chip-border)] bg-[var(--chip-bg)] px-3 py-2.5 text-[color:var(--text-main)] transition hover:-translate-y-0.5 hover:border-[color:var(--accent-line)]'
 
 function GitHubIcon() {
   return (
@@ -16,15 +21,6 @@ function LinkedInIcon() {
   return (
     <svg aria-hidden="true" className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
       <path d="M4.98 3.5C4.98 4.88 3.87 6 2.49 6C1.11 6 0 4.88 0 3.5C0 2.12 1.11 1 2.49 1C3.87 1 4.98 2.12 4.98 3.5ZM4.99 8H0V24H4.99V8ZM8 8H12.78V10.18H12.85C13.51 8.92 15.15 7.59 17.58 7.59C22.64 7.59 23.58 10.92 23.58 15.24V24H18.6V16.32C18.6 14.49 18.57 12.14 16.06 12.14C13.51 12.14 13.12 14.13 13.12 16.19V24H8V8Z" />
-    </svg>
-  )
-}
-
-function MailIcon() {
-  return (
-    <svg aria-hidden="true" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
-      <path d="M4 6H20V18H4Z" />
-      <path d="M4 8L12 13L20 8" />
     </svg>
   )
 }
@@ -44,18 +40,33 @@ export function SiteFooter({ content }: { content: SiteContent['footer'] }) {
         </div>
 
         <div className="grid gap-4 text-sm text-[color:var(--text-soft)] lg:justify-items-end">
-          <a
-            className="flex items-center gap-3 rounded-[10px] border border-[color:var(--chip-border)] bg-[var(--chip-bg)] px-3 py-2.5 text-[color:var(--text-main)] transition hover:-translate-y-0.5"
-            href={`mailto:${contactEmail}`}
-          >
-            <MailIcon />
-            <span>{contactEmail}</span>
-          </a>
+          <div className="flex flex-wrap gap-3 lg:justify-end">
+            <a
+              className={linkClass}
+              href={buildWhatsAppUrl(content.whatsappMessage)}
+              rel="noreferrer"
+              target="_blank"
+            >
+              <span className="text-[color:var(--accent-soft)]">
+                <WhatsAppIcon />
+              </span>
+              <span>WhatsApp</span>
+            </a>
+
+            <a
+              aria-label={publicEmail}
+              className={linkClass}
+              href={`mailto:${publicEmail}`}
+            >
+              <MailIcon />
+              <span className="break-all">{publicEmail}</span>
+            </a>
+          </div>
 
           <div className="flex flex-wrap gap-3 lg:justify-end">
             <a
               aria-label="GitHub"
-              className="flex items-center gap-3 rounded-[10px] border border-[color:var(--chip-border)] bg-[var(--chip-bg)] px-3 py-2.5 text-[color:var(--text-main)] transition hover:-translate-y-0.5"
+              className={linkClass}
               href="https://github.com/danilodg"
               rel="noreferrer"
               target="_blank"
@@ -66,7 +77,7 @@ export function SiteFooter({ content }: { content: SiteContent['footer'] }) {
 
             <a
               aria-label="LinkedIn"
-              className="flex items-center gap-3 rounded-[10px] border border-[color:var(--chip-border)] bg-[var(--chip-bg)] px-3 py-2.5 text-[color:var(--text-main)] transition hover:-translate-y-0.5"
+              className={linkClass}
               href="https://www.linkedin.com/in/danilogomesdg"
               rel="noreferrer"
               target="_blank"

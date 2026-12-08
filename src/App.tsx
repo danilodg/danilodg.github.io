@@ -378,8 +378,8 @@ function App() {
         <main>
           <HeroSection content={content} language={language} reducedEffects={reducedEffects} />
           <AboutSection content={content.about} />
-          <ProjectsSection content={content.servicesSection} />
           <ServicesSection content={content.projectsSection} />
+          <ProjectsSection content={content.servicesSection} />
           <ContactSection content={content.contact} />
         </main>
 

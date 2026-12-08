@@ -1,4 +1,6 @@
-import auralithUiImage from './assets/project-auralith-ui.svg'
+import auralithUiImage from './assets/project-auralith-ui-real.png'
+import auralithStackImage from './assets/project-auralith-stack.svg'
+import devtechLandingImage from './assets/project-devtech-real.png'
 import landingTemplatesImage from './assets/project-landing-templates.svg'
 
 export type Language = 'pt' | 'en'
@@ -60,10 +62,12 @@ export type SiteContent = {
       highlights: string[]
       projectUrl?: string
       repositoryUrl?: string
+      npmUrl?: string
       projectLabel?: string
     }>
     openProjectLabel: string
     openRepositoryLabel: string
+    openNpmLabel: string
   }
   contact: {
     label: string
@@ -75,6 +79,9 @@ export type SiteContent = {
     focusText: string
     directChannelTitle: string
     directChannelFallback: string
+    whatsappCta: string
+    whatsappMessage: string
+    emailCta: string
     subjectValue: string
     formLabels: {
       name: string
@@ -106,6 +113,7 @@ export type SiteContent = {
     title: string
     description: string
     availability: string
+    whatsappMessage: string
   }
   preview: {
     analytics: {
@@ -146,7 +154,7 @@ export const technologies = [
 export const siteContent: Record<Language, SiteContent> = {
   pt: {
     meta: {
-      title: 'Danilo Gomes | Desenvolvedor Full Stack',
+      title: 'Danilo Pontes | Desenvolvedor Full Stack',
     },
     themeLabels: {
       system: 'Sistema',
@@ -169,7 +177,7 @@ export const siteContent: Record<Language, SiteContent> = {
       role: 'Desenvolvedor Full Stack',
       description: 'Construo experiencias web modernas com visual marcante, codigo bem estruturado e solucoes pensadas para negocio.',
       primaryCta: 'Ver projetos',
-      secondaryCta: 'Falar comigo',
+      secondaryCta: 'Falar no WhatsApp',
       technologiesAriaLabel: 'Principais tecnologias',
     },
     about: {
@@ -218,6 +226,7 @@ export const siteContent: Record<Language, SiteContent> = {
       cta: 'Quero um projeto nesse nivel',
       openProjectLabel: 'Ver projeto',
       openRepositoryLabel: 'Ver repositorio',
+      openNpmLabel: 'Ver no npm',
       items: [
         {
           title: 'Auralith UI - biblioteca de componentes React',
@@ -228,11 +237,43 @@ export const siteContent: Record<Language, SiteContent> = {
           details: 'Criei uma biblioteca de UI reutilizavel com foco em consistencia visual, produtividade e composicao de interfaces modernas.',
           projectUrl: 'https://danilodg.github.io/auralith-ui/?lang=pt',
           repositoryUrl: 'https://github.com/danilodg/auralith-ui',
+          npmUrl: 'https://www.npmjs.com/package/auralith-ui',
           projectLabel: 'Ver documentacao',
           highlights: [
             'Pacote publicado como auralith-ui no npm',
             'Componentes prontos como Button, Input, Card, Modal e SideRail',
             'Base com tokens e estilos para manter consistencia entre projetos',
+          ],
+        },
+        {
+          title: 'Auralith Stack - CLI e templates React',
+          type: 'Developer tooling',
+          summary: 'Stack para iniciar projetos React com CLI, templates prontos e Auralith UI j? integrado.',
+          image: auralithStackImage,
+          technologies: ['Node.js', 'TypeScript', 'React', 'Vite', 'npm'],
+          details: 'Criei o Auralith Stack para acelerar o in?cio de novos produtos com uma base consistente. A CLI create-auralith-app gera projetos a partir de templates (landing e dashboard) com estrutura pronta, Auralith UI configurado e guia de deploy.',
+          npmUrl: 'https://www.npmjs.com/package/create-auralith-app',
+          repositoryUrl: 'https://github.com/danilodg/auralith-stack',
+          highlights: [
+            'CLI create-auralith-app publicada no npm',
+            'Templates landing e dashboard prontos para uso',
+            'Padr?o de pastas e deploy (GitHub Pages/Vercel)',
+          ],
+        },
+        {
+          title: 'DevTech - landing page de suporte e software',
+          type: 'Landing page',
+          summary: 'Landing page para capta??o de contatos de suporte t?cnico e solu??es de software, com formul?rio integrado.',
+          image: devtechLandingImage,
+          technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Supabase'],
+          details: 'Desenvolvi uma landing page comercial para a DevTech com foco em apresenta??o de servi?os, credibilidade e gera??o de leads. O formul?rio de contato envia os dados para o Supabase, facilitando o acompanhamento dos pedidos.',
+          projectUrl: 'https://danilodg.github.io/devtech-landing/',
+          repositoryUrl: 'https://github.com/danilodg/devtech-landing',
+          projectLabel: 'Ver projeto',
+          highlights: [
+            'Se??es de servi?os, diferenciais e chamada para a??o',
+            'Captura de leads integrada ao Supabase',
+            'Layout responsivo com identidade visual pr?pria',
           ],
         },
         {
@@ -261,6 +302,9 @@ export const siteContent: Record<Language, SiteContent> = {
       focusText: 'Sites profissionais, sistemas web, APIs e melhorias visuais.',
       directChannelTitle: 'Canal direto',
       directChannelFallback: 'Configure seu email para ativar o envio real.',
+      whatsappCta: 'Falar no WhatsApp',
+      whatsappMessage: 'Ola, Danilo! Vi seu portfolio e quero conversar sobre um projeto.',
+      emailCta: 'Enviar email',
       subjectValue: 'Novo contato pelo portfolio',
       formLabels: {
         name: 'Nome',
@@ -292,6 +336,7 @@ export const siteContent: Record<Language, SiteContent> = {
       title: 'Vamos conversar sobre o seu proximo projeto',
       description: 'Se voce precisa de uma landing page, dashboard ou sistema web, eu posso te ajudar a transformar a ideia em uma entrega clara e bem resolvida.',
       availability: 'Disponivel para novos projetos e freelas',
+      whatsappMessage: 'Ola, Danilo! Vi seu portfolio e quero conversar sobre um projeto.',
     },
     preview: {
       analytics: {
@@ -317,7 +362,7 @@ export const siteContent: Record<Language, SiteContent> = {
   },
   en: {
     meta: {
-      title: 'Danilo Gomes | Full Stack Developer',
+      title: 'Danilo Pontes | Full Stack Developer',
     },
     themeLabels: {
       system: 'System',
@@ -340,7 +385,7 @@ export const siteContent: Record<Language, SiteContent> = {
       role: 'Full Stack Developer',
       description: 'I build modern web experiences with strong visual direction, well-structured code, and solutions shaped around business needs.',
       primaryCta: 'View projects',
-      secondaryCta: 'Contact me',
+      secondaryCta: 'Chat on WhatsApp',
       technologiesAriaLabel: 'Core technologies',
     },
     about: {
@@ -389,6 +434,7 @@ export const siteContent: Record<Language, SiteContent> = {
       cta: 'I want a project at this level',
       openProjectLabel: 'Open project',
       openRepositoryLabel: 'View repository',
+      openNpmLabel: 'View on npm',
       items: [
         {
           title: 'Auralith UI - React component library',
@@ -399,11 +445,43 @@ export const siteContent: Record<Language, SiteContent> = {
           details: 'I built a reusable UI library focused on visual consistency, implementation speed, and modern interface composition.',
           projectUrl: 'https://danilodg.github.io/auralith-ui/?lang=en',
           repositoryUrl: 'https://github.com/danilodg/auralith-ui',
+          npmUrl: 'https://www.npmjs.com/package/auralith-ui',
           projectLabel: 'Open documentation',
           highlights: [
             'Published package as auralith-ui on npm',
             'Ready-to-use components like Button, Input, Card, Modal, and SideRail',
             'Token-based style foundation for consistency across products',
+          ],
+        },
+        {
+          title: 'Auralith Stack - React CLI and templates',
+          type: 'Developer tooling',
+          summary: 'A stack to bootstrap React projects with a CLI, ready-made templates, and Auralith UI pre-integrated.',
+          image: auralithStackImage,
+          technologies: ['Node.js', 'TypeScript', 'React', 'Vite', 'npm'],
+          details: 'I built Auralith Stack to speed up new product starts with a consistent foundation. The create-auralith-app CLI scaffolds projects from landing and dashboard templates with structure, Auralith UI setup, and deploy guidance.',
+          npmUrl: 'https://www.npmjs.com/package/create-auralith-app',
+          repositoryUrl: 'https://github.com/danilodg/auralith-stack',
+          highlights: [
+            'create-auralith-app CLI published on npm',
+            'Ready-to-use landing and dashboard templates',
+            'Folder conventions and deploy guides (GitHub Pages/Vercel)',
+          ],
+        },
+        {
+          title: 'DevTech - tech support and software landing page',
+          type: 'Landing page',
+          summary: 'A landing page for capturing tech support and software service leads, with an integrated contact form.',
+          image: devtechLandingImage,
+          technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Supabase'],
+          details: 'I built a commercial landing page for DevTech focused on service presentation, credibility, and lead generation. The contact form sends data to Supabase, making lead follow-up easier.',
+          projectUrl: 'https://danilodg.github.io/devtech-landing/',
+          repositoryUrl: 'https://github.com/danilodg/devtech-landing',
+          projectLabel: 'View project',
+          highlights: [
+            'Services, value props, and clear call-to-action sections',
+            'Lead capture integrated with Supabase',
+            'Responsive layout with a distinct visual identity',
           ],
         },
         {
@@ -432,6 +510,9 @@ export const siteContent: Record<Language, SiteContent> = {
       focusText: 'Professional websites, web systems, APIs, and visual improvements.',
       directChannelTitle: 'Direct channel',
       directChannelFallback: 'Configure your email to enable real submissions.',
+      whatsappCta: 'Chat on WhatsApp',
+      whatsappMessage: 'Hi Danilo! I found your portfolio and would like to talk about a project.',
+      emailCta: 'Send an email',
       subjectValue: 'New contact from portfolio',
       formLabels: {
         name: 'Name',
@@ -463,6 +544,7 @@ export const siteContent: Record<Language, SiteContent> = {
       title: 'Let us talk about your next project',
       description: 'If you need a landing page, dashboard, or web system, I can help turn your idea into a clear and polished delivery.',
       availability: 'Available for new projects and freelance work',
+      whatsappMessage: 'Hi Danilo! I found your portfolio and would like to talk about a project.',
     },
     preview: {
       analytics: {

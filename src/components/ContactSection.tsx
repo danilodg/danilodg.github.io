@@ -3,6 +3,8 @@ import type { FormEvent } from 'react'
 import { Button, GlassPanel, Input, SectionLabel, Textarea } from 'auralith-ui'
 
 import type { SiteContent } from '../content'
+import { buildWhatsAppUrl, whatsappDisplay } from '../contact'
+import { MailIcon, WhatsAppIcon } from './icons'
 import { sectionTitleClass } from './ui'
 
 type FormStatus =
@@ -10,7 +12,8 @@ type FormStatus =
   | { type: 'success'; message: string }
   | { type: 'error'; message: string }
 
-const contactEmail = import.meta.env.VITE_CONTACT_EMAIL?.trim() || 'danilo.gomes.dg91@gmail.com'
+const publicEmail = import.meta.env.VITE_PUBLIC_EMAIL?.trim() || 'danilo.gomes.dg91@gmail.com'
+const contactEmail = import.meta.env.VITE_CONTACT_EMAIL?.trim() || publicEmail
 const formSubmitToken = import.meta.env.VITE_FORMSUBMIT_TOKEN?.trim()
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.trim()
 const supabasePublishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY?.trim() || import.meta.env.VITE_SUPABASE_ANON_KEY?.trim()
@@ -142,8 +145,35 @@ export function ContactSection({ content }: { content: SiteContent['contact'] })
               <p>{content.focusText}</p>
             </div>
             <div>
-              <span className="mb-1 block text-[color:var(--text-main)]">{content.directChannelTitle}</span>
-              <p>{contactEmail || content.directChannelFallback}</p>
+              <span className="mb-2 block text-[color:var(--text-main)]">{content.directChannelTitle}</span>
+              <div className="flex flex-col gap-2">
+                <a
+                  className="inline-flex w-fit items-center gap-2 rounded-[12px] border border-[color:var(--chip-border)] bg-[var(--chip-bg)] px-3 py-2 text-[color:var(--text-main)] transition hover:-translate-y-0.5 hover:border-[color:var(--accent-line)]"
+                  href={buildWhatsAppUrl(content.whatsappMessage)}
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  <span className="text-[color:var(--accent-soft)]">
+                    <WhatsAppIcon />
+                  </span>
+                  <span>{content.whatsappCta}</span>
+                  <span className="text-[color:var(--text-muted)]">{whatsappDisplay}</span>
+                </a>
+
+                {publicEmail ? (
+                  <a
+                    className="inline-flex w-fit items-center gap-2 rounded-[12px] border border-[color:var(--chip-border)] bg-[var(--chip-bg)] px-3 py-2 text-[color:var(--text-main)] transition hover:-translate-y-0.5 hover:border-[color:var(--accent-line)]"
+                    href={`mailto:${publicEmail}`}
+                  >
+                    <span className="text-[color:var(--text-muted)]">
+                      <MailIcon />
+                    </span>
+                    <span className="break-all">{publicEmail}</span>
+                  </a>
+                ) : (
+                  <p>{content.directChannelFallback}</p>
+                )}
+              </div>
             </div>
           </div>
         </GlassPanel>
