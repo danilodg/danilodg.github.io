@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { FormEvent } from 'react'
+import type { CSSProperties, FormEvent } from 'react'
 import { Button, GlassPanel, Input, SectionLabel, Textarea } from 'auralith-ui'
 
 import type { SiteContent } from '../content'
@@ -126,13 +126,13 @@ export function ContactSection({ content }: { content: SiteContent['contact'] })
 
   return (
     <section className="mt-12 lg:mt-16" id="contato">
-      <div className="mb-7 max-w-[860px]">
+      <div className="mb-7 max-w-[860px]" data-reveal>
         <SectionLabel>{content.label}</SectionLabel>
         <h2 className={sectionTitleClass}>{content.title}</h2>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-        <GlassPanel className="flex flex-col gap-3 p-4 sm:p-5">
+        <GlassPanel className="spotlight flex flex-col gap-3 p-4 sm:p-5" data-reveal>
           <p className="max-w-[34rem] text-[color:var(--text-soft)]">{content.intro}</p>
 
           <div className="grid gap-3 text-sm text-[color:var(--text-soft)]">
@@ -178,7 +178,7 @@ export function ContactSection({ content }: { content: SiteContent['contact'] })
           </div>
         </GlassPanel>
 
-        <GlassPanel className="p-4 sm:p-5">
+        <GlassPanel className="spotlight p-4 sm:p-5" data-reveal style={{ '--k': 1 } as CSSProperties}>
           <form className="grid gap-3" onSubmit={handleSubmit}>
             <input name="_subject" type="hidden" value={content.subjectValue} />
             <input name="_captcha" type="hidden" value="false" />

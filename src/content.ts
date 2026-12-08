@@ -20,8 +20,12 @@ export type SiteContent = {
   }
   hero: {
     label: string
+    badge: string
     role: string
+    rotatingPrefix: string
+    rotatingWords: string[]
     description: string
+    proof: string[]
     primaryCta: string
     secondaryCta: string
     technologiesAriaLabel: string
@@ -115,26 +119,15 @@ export type SiteContent = {
     availability: string
     whatsappMessage: string
   }
-  preview: {
-    analytics: {
-      maxLabel: string
-      minLabel: string
-    }
-    code: {
-      statsLabel: string
-      repos: string
-      followers: string
-      following: string
-    }
-    revenue: {
-      marketLabel: string
-      bestLabel: string
-    }
-    githubFallback: {
-      noLanguage: string
-      now: string
-      recently: string
-    }
+  stage: {
+    browserLabel: string
+    githubLabel: string
+    repos: string
+    followers: string
+    npmLabel: string
+    version: string
+    downloads: string
+    liveLabel: string
   }
 }
 
@@ -144,6 +137,9 @@ export const technologies = [
   'React',
   'Node.js',
   'Express',
+  'Tailwind CSS',
+  'Vite',
+  'Supabase',
   'Python',
   'C#',
   'MySQL',
@@ -168,14 +164,18 @@ export const siteContent: Record<Language, SiteContent> = {
     },
     nav: {
       about: 'Home',
-      services: 'Servicos',
+      services: 'Serviços',
       projects: 'Projetos',
       contact: 'Contato',
     },
     hero: {
-      label: 'Portfolio',
+      label: 'Portfólio',
+      badge: 'Disponível para novos projetos',
       role: 'Desenvolvedor Full Stack',
-      description: 'Construo experiencias web modernas com visual marcante, codigo bem estruturado e solucoes pensadas para negocio.',
+      rotatingPrefix: 'Crio',
+      rotatingWords: ['interfaces marcantes', 'APIs confiáveis', 'design systems', 'landing pages que convertem'],
+      description: 'Do layout ao deploy: React, TypeScript e Node.js para tirar ideias do papel com código organizado e cara de produto.',
+      proof: ['2 pacotes publicados no npm', 'Front-end e back-end no mesmo projeto', 'Responsivo do desktop ao celular'],
       primaryCta: 'Ver projetos',
       secondaryCta: 'Falar no WhatsApp',
       technologiesAriaLabel: 'Principais tecnologias',
@@ -184,96 +184,96 @@ export const siteContent: Record<Language, SiteContent> = {
       label: 'Sobre mim',
       title: 'Desenvolvimento sob medida com foco em clareza e resultado',
       paragraphs: [
-        'Sou Danilo, desenvolvedor full stack com foco em criar produtos digitais que unem interface forte, organizacao tecnica e boa experiencia de uso.',
-        'Meu objetivo e transformar ideias em sistemas bem resolvidos, com front-end moderno, back-end confiavel e estrutura pronta para evoluir.',
+        'Sou Danilo, desenvolvedor full stack com foco em criar produtos digitais que unem interface forte, organização técnica e boa experiência de uso.',
+        'Meu objetivo é transformar ideias em sistemas bem resolvidos, com front-end moderno, back-end confiável e estrutura pronta para evoluir.',
       ],
       items: [
         { title: 'Front-end', description: 'React, TypeScript, interfaces responsivas' },
-        { title: 'Back-end', description: 'Node.js, APIs, integracoes e regras de negocio' },
-        { title: 'Entrega', description: 'Codigo limpo, manutencao simples e visual premium' },
+        { title: 'Back-end', description: 'Node.js, APIs, integrações e regras de negócio' },
+        { title: 'Entrega', description: 'Código limpo, manutenção simples e visual premium' },
       ],
     },
     servicesSection: {
-      label: 'Servicos',
-      title: 'Solucoes que posso desenvolver para o seu negocio ou produto',
+      label: 'Serviços',
+      title: 'Soluções que posso desenvolver para o seu negócio ou produto',
       items: [
         {
           title: 'Plataformas web sob medida',
           category: 'Full stack',
-          description: 'Aplicacoes com front moderno, API organizada e foco em experiencia clara para o usuario.',
-          highlights: ['Arquitetura escalavel', 'Fluxos claros', 'Entrega responsiva'],
+          description: 'Aplicações com front moderno, API organizada e foco em experiência clara para o usuário.',
+          highlights: ['Arquitetura escalável', 'Fluxos claros', 'Entrega responsiva'],
         },
         {
-          title: 'Dashboards e integracoes',
-          category: 'Dados e automacao',
-          description: 'Paineis visuais, formularios inteligentes e integracoes para transformar processos em fluxos simples.',
-          highlights: ['Visao operacional', 'Integracoes conectadas', 'Automacao de tarefas'],
+          title: 'Dashboards e integrações',
+          category: 'Dados e automação',
+          description: 'Painéis visuais, formulários inteligentes e integrações para transformar processos em fluxos simples.',
+          highlights: ['Visão operacional', 'Integrações conectadas', 'Automação de tarefas'],
         },
         {
           title: 'Interfaces responsivas',
           category: 'UI engineering',
-          description: 'Layouts pensados para desktop e mobile com desempenho, consistencia visual e navegacao objetiva.',
-          highlights: ['Performance visual', 'Consistencia mobile', 'Navegacao objetiva'],
+          description: 'Layouts pensados para desktop e mobile com desempenho, consistência visual e navegação objetiva.',
+          highlights: ['Performance visual', 'Consistência mobile', 'Navegação objetiva'],
         },
       ],
     },
     projectsSection: {
       label: 'Projetos',
-      title: 'Projetos reais que ja desenvolvi',
+      title: 'Projetos reais que já desenvolvi',
       featuredLabel: 'Projeto em destaque',
       viewMore: 'Ver mais detalhes',
       closeModal: 'Fechar modal',
-      cta: 'Quero um projeto nesse nivel',
+      cta: 'Quero um projeto nesse nível',
       openProjectLabel: 'Ver projeto',
-      openRepositoryLabel: 'Ver repositorio',
+      openRepositoryLabel: 'Ver repositório',
       openNpmLabel: 'Ver no npm',
       items: [
         {
           title: 'Auralith UI - biblioteca de componentes React',
           type: 'Design system',
-          summary: 'Biblioteca publicada no npm com componentes, tokens visuais e documentacao integrada.',
+          summary: 'Biblioteca publicada no npm com componentes, tokens visuais e documentação integrada.',
           image: auralithUiImage,
           technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'npm'],
-          details: 'Criei uma biblioteca de UI reutilizavel com foco em consistencia visual, produtividade e composicao de interfaces modernas.',
+          details: 'Criei uma biblioteca de UI reutilizável com foco em consistência visual, produtividade e composição de interfaces modernas.',
           projectUrl: 'https://danilodg.github.io/auralith-ui/?lang=pt',
           repositoryUrl: 'https://github.com/danilodg/auralith-ui',
           npmUrl: 'https://www.npmjs.com/package/auralith-ui',
-          projectLabel: 'Ver documentacao',
+          projectLabel: 'Ver documentação',
           highlights: [
             'Pacote publicado como auralith-ui no npm',
             'Componentes prontos como Button, Input, Card, Modal e SideRail',
-            'Base com tokens e estilos para manter consistencia entre projetos',
+            'Base com tokens e estilos para manter consistência entre projetos',
           ],
         },
         {
           title: 'Auralith Stack - CLI e templates React',
           type: 'Developer tooling',
-          summary: 'Stack para iniciar projetos React com CLI, templates prontos e Auralith UI j? integrado.',
+          summary: 'Stack para iniciar projetos React com CLI, templates prontos e Auralith UI já integrado.',
           image: auralithStackImage,
           technologies: ['Node.js', 'TypeScript', 'React', 'Vite', 'npm'],
-          details: 'Criei o Auralith Stack para acelerar o in?cio de novos produtos com uma base consistente. A CLI create-auralith-app gera projetos a partir de templates (landing e dashboard) com estrutura pronta, Auralith UI configurado e guia de deploy.',
+          details: 'Criei o Auralith Stack para acelerar o início de novos produtos com uma base consistente. A CLI create-auralith-app gera projetos a partir de templates (landing e dashboard) com estrutura pronta, Auralith UI configurado e guia de deploy.',
           npmUrl: 'https://www.npmjs.com/package/create-auralith-app',
           repositoryUrl: 'https://github.com/danilodg/auralith-stack',
           highlights: [
             'CLI create-auralith-app publicada no npm',
             'Templates landing e dashboard prontos para uso',
-            'Padr?o de pastas e deploy (GitHub Pages/Vercel)',
+            'Padrão de pastas e deploy (GitHub Pages/Vercel)',
           ],
         },
         {
           title: 'DevTech - landing page de suporte e software',
           type: 'Landing page',
-          summary: 'Landing page para capta??o de contatos de suporte t?cnico e solu??es de software, com formul?rio integrado.',
+          summary: 'Landing page para captação de contatos de suporte técnico e soluções de software, com formulário integrado.',
           image: devtechLandingImage,
           technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Supabase'],
-          details: 'Desenvolvi uma landing page comercial para a DevTech com foco em apresenta??o de servi?os, credibilidade e gera??o de leads. O formul?rio de contato envia os dados para o Supabase, facilitando o acompanhamento dos pedidos.',
+          details: 'Desenvolvi uma landing page comercial para a DevTech com foco em apresentação de serviços, credibilidade e geração de leads. O formulário de contato envia os dados para o Supabase, facilitando o acompanhamento dos pedidos.',
           projectUrl: 'https://danilodg.github.io/devtech-landing/',
           repositoryUrl: 'https://github.com/danilodg/devtech-landing',
           projectLabel: 'Ver projeto',
           highlights: [
-            'Se??es de servi?os, diferenciais e chamada para a??o',
+            'Seções de serviços, diferenciais e chamada para ação',
             'Captura de leads integrada ao Supabase',
-            'Layout responsivo com identidade visual pr?pria',
+            'Layout responsivo com identidade visual própria',
           ],
         },
         {
@@ -282,11 +282,11 @@ export const siteContent: Record<Language, SiteContent> = {
           summary: 'Projeto para criar landing pages com wizard em etapas, temas visuais e preview em tempo real.',
           image: landingTemplatesImage,
           technologies: ['React', 'TypeScript', 'Vite', 'Material UI'],
-          details: 'Desenvolvi um construtor de landing pages com configuracao guiada, variacoes de layout e personalizacao visual para acelerar entregas.',
+          details: 'Desenvolvi um construtor de landing pages com configuração guiada, variações de layout e personalização visual para acelerar entregas.',
           repositoryUrl: 'https://github.com/danilodg/landing-pages-templates',
           highlights: [
-            'Wizard com etapas de negocio, estilo, layout e conteudo',
-            'Preview dinamico da landing com secoes completas',
+            'Wizard com etapas de negócio, estilo, layout e conteúdo',
+            'Preview dinâmico da landing com seções completas',
             'Arquitetura pronta para evoluir novos templates',
           ],
         },
@@ -295,17 +295,17 @@ export const siteContent: Record<Language, SiteContent> = {
     contact: {
       label: 'Contato',
       title: 'Vamos transformar sua ideia em projeto',
-      intro: 'Se voce quer tirar um projeto do papel, melhorar um sistema atual ou criar uma interface com presenca mais forte, me envie uma mensagem.',
+      intro: 'Se você quer tirar um projeto do papel, melhorar um sistema atual ou criar uma interface com presença mais forte, me envie uma mensagem.',
       responseTitle: 'Resposta',
-      responseText: 'Retorno por email com alinhamento inicial e proximos passos.',
+      responseText: 'Retorno por email com alinhamento inicial e próximos passos.',
       focusTitle: 'Foco',
       focusText: 'Sites profissionais, sistemas web, APIs e melhorias visuais.',
       directChannelTitle: 'Canal direto',
       directChannelFallback: 'Configure seu email para ativar o envio real.',
       whatsappCta: 'Falar no WhatsApp',
-      whatsappMessage: 'Ola, Danilo! Vi seu portfolio e quero conversar sobre um projeto.',
+      whatsappMessage: 'Olá, Danilo! Vi seu portfólio e quero conversar sobre um projeto.',
       emailCta: 'Enviar email',
-      subjectValue: 'Novo contato pelo portfolio',
+      subjectValue: 'Novo contato pelo portfólio',
       formLabels: {
         name: 'Nome',
         email: 'Email',
@@ -317,7 +317,7 @@ export const siteContent: Record<Language, SiteContent> = {
         name: 'Seu nome',
         email: 'voce@email.com',
         phone: '(11) 99999-9999',
-        subject: 'Sobre o que voce quer conversar?',
+        subject: 'Sobre o que você quer conversar?',
         message: 'Me conte um pouco sobre seu projeto',
       },
       status: {
@@ -325,39 +325,28 @@ export const siteContent: Record<Language, SiteContent> = {
         sending: 'Enviando mensagem...',
         success: 'Mensagem enviada com sucesso. Vou te responder em breve.',
         error: 'O envio falhou. Tente novamente em alguns instantes.',
-        missingEmail: 'Defina `VITE_CONTACT_EMAIL` para ativar o envio automatico do formulario.',
-        submitError: 'Nao foi possivel enviar agora.',
+        missingEmail: 'Defina `VITE_CONTACT_EMAIL` para ativar o envio automático do formulário.',
+        submitError: 'Não foi possível enviar agora.',
       },
       submit: 'Enviar mensagem',
       submitting: 'Enviando...',
     },
     footer: {
       label: 'Contato direto',
-      title: 'Vamos conversar sobre o seu proximo projeto',
-      description: 'Se voce precisa de uma landing page, dashboard ou sistema web, eu posso te ajudar a transformar a ideia em uma entrega clara e bem resolvida.',
-      availability: 'Disponivel para novos projetos e freelas',
-      whatsappMessage: 'Ola, Danilo! Vi seu portfolio e quero conversar sobre um projeto.',
+      title: 'Vamos conversar sobre o seu próximo projeto',
+      description: 'Se você precisa de uma landing page, dashboard ou sistema web, eu posso te ajudar a transformar a ideia em uma entrega clara e bem resolvida.',
+      availability: 'Disponível para novos projetos e freelas',
+      whatsappMessage: 'Olá, Danilo! Vi seu portfólio e quero conversar sobre um projeto.',
     },
-    preview: {
-      analytics: {
-        maxLabel: 'Maxima 7 dias',
-        minLabel: 'Minima',
-      },
-      code: {
-        statsLabel: 'Profile stats',
-        repos: 'Repos',
-        followers: 'Followers',
-        following: 'Following',
-      },
-      revenue: {
-        marketLabel: 'BRL market',
-        bestLabel: 'Melhor 24h',
-      },
-      githubFallback: {
-        noLanguage: 'Sem linguagem',
-        now: 'agora',
-        recently: 'recentemente',
-      },
+    stage: {
+      browserLabel: 'Projetos em produção',
+      githubLabel: 'GitHub',
+      repos: 'Repositórios',
+      followers: 'Seguidores',
+      npmLabel: 'Pacote npm',
+      version: 'Versão',
+      downloads: 'Downloads/mês',
+      liveLabel: 'ao vivo',
     },
   },
   en: {
@@ -382,8 +371,12 @@ export const siteContent: Record<Language, SiteContent> = {
     },
     hero: {
       label: 'Portfolio',
+      badge: 'Available for new projects',
       role: 'Full Stack Developer',
-      description: 'I build modern web experiences with strong visual direction, well-structured code, and solutions shaped around business needs.',
+      rotatingPrefix: 'I build',
+      rotatingWords: ['standout interfaces', 'reliable APIs', 'design systems', 'landing pages that convert'],
+      description: 'From layout to deploy: React, TypeScript, and Node.js to turn ideas into products with organized code and a polished feel.',
+      proof: ['2 packages published on npm', 'Front-end and back-end in the same project', 'Responsive from desktop to mobile'],
       primaryCta: 'View projects',
       secondaryCta: 'Chat on WhatsApp',
       technologiesAriaLabel: 'Core technologies',
@@ -546,26 +539,15 @@ export const siteContent: Record<Language, SiteContent> = {
       availability: 'Available for new projects and freelance work',
       whatsappMessage: 'Hi Danilo! I found your portfolio and would like to talk about a project.',
     },
-    preview: {
-      analytics: {
-        maxLabel: '7-day high',
-        minLabel: 'Low',
-      },
-      code: {
-        statsLabel: 'Profile stats',
-        repos: 'Repos',
-        followers: 'Followers',
-        following: 'Following',
-      },
-      revenue: {
-        marketLabel: 'BRL market',
-        bestLabel: 'Best 24h',
-      },
-      githubFallback: {
-        noLanguage: 'No language',
-        now: 'now',
-        recently: 'recently',
-      },
+    stage: {
+      browserLabel: 'Live projects',
+      githubLabel: 'GitHub',
+      repos: 'Repositories',
+      followers: 'Followers',
+      npmLabel: 'npm package',
+      version: 'Version',
+      downloads: 'Downloads/month',
+      liveLabel: 'live',
     },
   },
 }

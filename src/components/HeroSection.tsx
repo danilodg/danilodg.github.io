@@ -1,23 +1,12 @@
 ﻿import { useEffect, useState } from 'react'
-import { Button, GlassPanel, SectionLabel } from 'auralith-ui'
+import type { CSSProperties } from 'react'
+import { Button, GlassPanel } from 'auralith-ui'
 
 import type { Language, SiteContent } from '../content'
 import { technologies } from '../content'
 import { buildWhatsAppUrl } from '../contact'
 import { WhatsAppIcon } from './icons'
-import { AnalyticsPreview } from './hero/AnalyticsPreview'
-import { CodePreview } from './hero/CodePreview'
-import { RevenuePreview } from './hero/RevenuePreview'
-import {
-  formatShortDate,
-  getFallbackGitHub,
-  getFallbackWeather,
-  githubUsername,
-  type GitHubData,
-  type MarketAsset,
-  type WeatherData,
-  weatherConfig,
-} from './hero/heroPreview'
+import { HeroStage } from './hero/HeroStage'
 
 type HeroSectionProps = {
   content: SiteContent
@@ -25,130 +14,76 @@ type HeroSectionProps = {
   reducedEffects?: boolean
 }
 
-const fallbackMarket: MarketAsset[] = [
-  { id: 'bitcoin', symbol: 'BTC', name: 'Bitcoin', currentPrice: 371064, change24h: 0.61 },
-  { id: 'ethereum', symbol: 'ETH', name: 'Ethereum', currentPrice: 11308.76, change24h: 0.26 },
-  { id: 'solana', symbol: 'SOL', name: 'Solana', currentPrice: 480.41, change24h: 1.4 },
-]
+const rotateInterval = 2600
+
+function stagger(index: number) {
+  return { '--k': index } as CSSProperties
+}
 
 export function HeroSection({ content, language, reducedEffects = false }: HeroSectionProps) {
-  const [weather, setWeather] = useState<WeatherData>(() => getFallbackWeather(language))
-  const [github, setGitHub] = useState<GitHubData>(() => getFallbackGitHub(content.preview))
-  const [market, setMarket] = useState<MarketAsset[]>(fallbackMarket)
+  const { hero } = content
+  const [wordIndex, setWordIndex] = useState(0)
+  const animate = !reducedEffects
 
   useEffect(() => {
-    const abortController = new AbortController()
-    const fallbackGitHub = getFallbackGitHub(content.preview)
-
-    async function loadHeroData() {
-      const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${weatherConfig.latitude}&longitude=${weatherConfig.longitude}&daily=temperature_2m_max&timezone=${weatherConfig.timezone}&forecast_days=7`
-      const githubProfileUrl = `https://api.github.com/users/${githubUsername}`
-      const githubReposUrl = `https://api.github.com/users/${githubUsername}/repos?sort=updated&per_page=3`
-      const marketUrl =
-        'https://api.coingecko.com/api/v3/coins/markets?vs_currency=brl&ids=bitcoin,ethereum,solana&price_change_percentage=24h'
-
-      const [weatherResult, githubProfileResult, githubReposResult, marketResult] = await Promise.allSettled([
-        fetch(weatherUrl, { signal: abortController.signal }),
-        fetch(githubProfileUrl, { signal: abortController.signal }),
-        fetch(githubReposUrl, { signal: abortController.signal }),
-        fetch(marketUrl, { signal: abortController.signal }),
-      ])
-
-      if (weatherResult.status === 'fulfilled' && weatherResult.value.ok) {
-        const weatherPayload = await weatherResult.value.json()
-        const labels = weatherPayload.daily?.time?.map((dateValue: string) =>
-          new Intl.DateTimeFormat(language === 'pt' ? 'pt-BR' : 'en-US', { weekday: 'short' })
-            .format(new Date(dateValue))
-            .replace('.', '')
-            .slice(0, 3),
-        )
-        const temperatures = weatherPayload.daily?.temperature_2m_max
-
-        if (Array.isArray(labels) && Array.isArray(temperatures) && labels.length && temperatures.length) {
-          setWeather({
-            labels: labels.map((label: string) => `${label[0].toUpperCase()}${label.slice(1)}`),
-            temperatures,
-          })
-        }
-      }
-
-      if (
-        githubProfileResult.status === 'fulfilled' &&
-        githubProfileResult.value.ok &&
-        githubReposResult.status === 'fulfilled' &&
-        githubReposResult.value.ok
-      ) {
-        const [profilePayload, reposPayload] = await Promise.all([
-          githubProfileResult.value.json(),
-          githubReposResult.value.json(),
-        ])
-
-        if (profilePayload?.login && Array.isArray(reposPayload)) {
-          setGitHub({
-            name: profilePayload.name || fallbackGitHub.name,
-            login: profilePayload.login,
-            publicRepos: profilePayload.public_repos ?? fallbackGitHub.publicRepos,
-            followers: profilePayload.followers ?? fallbackGitHub.followers,
-            following: profilePayload.following ?? fallbackGitHub.following,
-            recentRepos: reposPayload.slice(0, 3).map((repo: Record<string, unknown>) => ({
-              name: String(repo.name ?? 'repo'),
-              language: String(repo.language ?? content.preview.githubFallback.noLanguage),
-              updatedAt: formatShortDate(String(repo.pushed_at ?? ''), language, content.preview),
-            })),
-          })
-        }
-      }
-
-      if (marketResult.status === 'fulfilled' && marketResult.value.ok) {
-        const marketPayload = await marketResult.value.json()
-
-        if (Array.isArray(marketPayload) && marketPayload.length) {
-          setMarket(
-            marketPayload.slice(0, 3).map((asset: Record<string, unknown>) => ({
-              id: String(asset.id ?? ''),
-              symbol: String(asset.symbol ?? '').toUpperCase(),
-              name: String(asset.name ?? ''),
-              currentPrice: Number(asset.current_price ?? 0),
-              change24h: Number(asset.price_change_percentage_24h_in_currency ?? asset.price_change_percentage_24h ?? 0),
-            })),
-          )
-        }
-      }
-    }
-
-    loadHeroData().catch(() => undefined)
-
-    return () => abortController.abort()
-  }, [content.preview, language])
+    if (!animate) return
+    const timer = window.setInterval(() => setWordIndex((current) => (current + 1) % hero.rotatingWords.length), rotateInterval)
+    return () => window.clearInterval(timer)
+  }, [animate, hero.rotatingWords.length])
 
   function jumpTo(sectionId: string) {
-    const section = document.getElementById(sectionId)
-    if (section) {
-      section.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
+    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
+
+  const nameWords = 'Danilo Pontes'.split(' ')
+  const currentWord = hero.rotatingWords[wordIndex % hero.rotatingWords.length]
 
   return (
     <section className="relative" id="inicio">
-      <GlassPanel className="relative z-10 p-4 sm:p-5 lg:p-6">
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1.08fr)_minmax(320px,0.92fr)] lg:items-center">
-          <div className="relative z-10 max-sm:text-center">
-            <div className="max-sm:text-left">
-              <SectionLabel>{content.hero.label}</SectionLabel>
-            </div>
-            <h1 className="mt-4 [font-family:Space_Grotesk,Trebuchet_MS,sans-serif] text-[clamp(2rem,9vw,4.8rem)] font-bold leading-[0.98] tracking-[-0.02em] text-[color:var(--text-main)] sm:tracking-[-0.03em]">
-              Danilo Pontes
+      <GlassPanel className="relative z-10 overflow-hidden p-4 sm:p-6 lg:p-8">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.02fr)] lg:items-center lg:gap-8">
+          <div className="relative z-10 max-sm:text-center lg:pt-14">
+            <span className="hero-badge hero-in" style={stagger(0)}>
+              <span aria-hidden="true" className="hero-badge__dot" />
+              {hero.badge}
+            </span>
+
+            <h1 className="mt-5 [font-family:Space_Grotesk,Trebuchet_MS,sans-serif] text-[clamp(2.4rem,9vw,5rem)] font-bold leading-[0.96] tracking-[-0.03em] text-[color:var(--text-main)]">
+              {nameWords.map((word, index) => (
+                <span className="word-in" key={word} style={stagger(index)}>
+                  {word}
+                  {index < nameWords.length - 1 ? ' ' : ''}
+                </span>
+              ))}
             </h1>
-            <p className="mt-3 text-[clamp(1.18rem,5vw,2.3rem)] text-[color:var(--text-main)]">
-              {content.hero.role}
-            </p>
-            <p className="mt-4 max-w-[38rem] text-base text-[color:var(--text-soft)] max-sm:mx-auto sm:text-[1.02rem]">
-              {content.hero.description}
+
+            <p className="hero-in mt-3 text-[clamp(1.15rem,4.6vw,1.7rem)] font-medium text-[color:var(--text-main)]" style={stagger(1)}>
+              {hero.role}
             </p>
 
-            <div className="mt-6 flex flex-wrap gap-3 max-sm:justify-center">
-              <Button onClick={() => jumpTo('projetos')} type="button">
-                {content.hero.primaryCta}
+            <p
+              aria-live="off"
+              className="hero-in mt-2 [font-family:Space_Grotesk,Trebuchet_MS,sans-serif] text-[clamp(1.35rem,5.4vw,2.2rem)] font-bold leading-tight text-[color:var(--text-main)]"
+              style={stagger(2)}
+            >
+              <span className="sr-only">
+                {hero.rotatingPrefix} {hero.rotatingWords.join(', ')}
+              </span>
+              <span aria-hidden="true">
+                {hero.rotatingPrefix}{' '}
+                <span className="rotating-word" key={currentWord}>
+                  {currentWord}
+                </span>
+              </span>
+            </p>
+
+            <p className="hero-in mt-4 max-w-[36rem] text-base text-[color:var(--text-soft)] max-sm:mx-auto sm:text-[1.05rem]" style={stagger(3)}>
+              {hero.description}
+            </p>
+
+            <div className="hero-in mt-7 flex flex-wrap gap-3 max-sm:justify-center" style={stagger(4)}>
+              <Button className="btn-shine" onClick={() => jumpTo('projetos')} type="button">
+                {hero.primaryCta} <span aria-hidden="true">→</span>
               </Button>
               <Button
                 className="[&>span]:inline-flex [&>span]:items-center [&>span]:gap-2"
@@ -157,7 +92,7 @@ export function HeroSection({ content, language, reducedEffects = false }: HeroS
                 variant="secondary"
               >
                 <WhatsAppIcon />
-                {content.hero.secondaryCta}
+                {hero.secondaryCta}
               </Button>
               <Button
                 onClick={() => window.open(`https://danilodg.github.io/auralith-ui/?lang=${language}`, '_blank', 'noopener,noreferrer')}
@@ -168,39 +103,33 @@ export function HeroSection({ content, language, reducedEffects = false }: HeroS
               </Button>
             </div>
 
-            <ul className="mt-7 flex max-w-[760px] flex-wrap gap-2.5 max-sm:justify-center" aria-label={content.hero.technologiesAriaLabel}>
-              {technologies.map((technology) => (
-                <li
-                  key={technology}
-                  className="rounded-full border border-[color:var(--chip-border)] bg-[var(--chip-bg)] px-3.5 py-2.5 text-sm text-[color:var(--text-soft)]"
-                >
-                  {technology}
+            <ul className="hero-in mt-7 grid gap-2 text-sm text-[color:var(--text-soft)] max-sm:justify-items-center sm:text-[0.95rem]" style={stagger(5)}>
+              {hero.proof.map((item) => (
+                <li className="flex items-center gap-2.5" key={item}>
+                  <span aria-hidden="true" className="proof-dot" />
+                  {item}
                 </li>
               ))}
             </ul>
           </div>
 
-          {reducedEffects ? (
-            <div className="hidden gap-4 lg:grid lg:grid-cols-2 lg:items-start">
-              <CodePreview content={content.preview} github={github} />
-              <AnalyticsPreview content={content.preview} weather={weather} />
-              <div className="lg:col-span-2">
-                <RevenuePreview content={content.preview} language={language} market={market} />
-              </div>
-            </div>
-          ) : (
-            <div className="relative hidden min-h-[640px] overflow-visible lg:block">
-              <div className="absolute -left-10 top-[3.75rem] z-20 w-[60%] opacity-95 hover:z-50">
-                <AnalyticsPreview content={content.preview} weather={weather} />
-              </div>
-              <div className="absolute -right-0 -top-0 z-30 w-[70%] hover:z-50">
-                <CodePreview content={content.preview} github={github} />
-              </div>
-              <div className="absolute left-[10%] top-55 z-40 w-[70%] hover:z-50">
-                <RevenuePreview content={content.preview} language={language} market={market} />
-              </div>
-            </div>
-          )}
+          <div className="hero-visual min-w-0">
+            <HeroStage animate={animate} content={content.stage} projects={content.projectsSection.items} />
+          </div>
+        </div>
+
+        <div className="marquee hero-in mt-10" style={stagger(6)}>
+          <ul aria-label={hero.technologiesAriaLabel} className="marquee__track" data-paused={animate ? 'false' : 'true'}>
+            {[...technologies, ...technologies].map((technology, index) => (
+              <li
+                aria-hidden={index >= technologies.length}
+                className="rounded-full border border-[color:var(--chip-border)] bg-[var(--chip-bg)] px-4 py-2 text-sm whitespace-nowrap text-[color:var(--text-soft)]"
+                key={`${technology}-${index}`}
+              >
+                {technology}
+              </li>
+            ))}
+          </ul>
         </div>
       </GlassPanel>
     </section>

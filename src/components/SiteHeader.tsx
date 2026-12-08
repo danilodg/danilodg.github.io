@@ -193,8 +193,8 @@ export function SiteHeader({ content, effectiveTheme, language, themeMode, onSel
 
   const links: NavItem[] = useMemo(() => [
     { id: 'inicio', href: '#inicio', icon: <House className="h-5 w-5" strokeWidth={1.8} />, label: content.nav.about },
-    { id: 'projetos', href: '#projetos', icon: <FolderKanban className="h-5 w-5" strokeWidth={1.8} />, label: content.nav.services },
-    { id: 'servicos', href: '#servicos', icon: <Sparkles className="h-5 w-5" strokeWidth={1.8} />, label: content.nav.projects },
+    { id: 'projetos', href: '#projetos', icon: <FolderKanban className="h-5 w-5" strokeWidth={1.8} />, label: content.nav.projects },
+    { id: 'servicos', href: '#servicos', icon: <Sparkles className="h-5 w-5" strokeWidth={1.8} />, label: content.nav.services },
     { id: 'contato', href: '#contato', icon: <Mail className="h-5 w-5" strokeWidth={1.8} />, label: content.nav.contact },
   ], [content.nav])
 
