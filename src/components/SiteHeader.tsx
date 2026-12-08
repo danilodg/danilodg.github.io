@@ -42,7 +42,7 @@ function BrandMark({ sizeClass }: { sizeClass: string }) {
     <span
       aria-hidden="true"
       className={[
-        'inline-flex items-center justify-center rounded-[14px] border border-white/20 bg-[linear-gradient(145deg,var(--accent-start),color-mix(in_srgb,var(--accent-mid)_55%,transparent))] text-white shadow-[0_0_22px_var(--accent-shadow)]',
+        'inline-flex items-center justify-center rounded-[14px] border border-white/20 bg-[image:var(--button-gradient)] text-white shadow-[0_0_22px_var(--accent-shadow)]',
         sizeClass,
       ].join(' ')}
     >
@@ -68,7 +68,7 @@ function LanguageSelect({ content, language, onSelectLanguage, compact = false }
       <div className="relative grid grid-cols-2 items-center rounded-[16px] border border-[color:var(--chip-border)] bg-[var(--chip-bg)] p-1">
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-1 top-1 w-[calc(50%-0.125rem)] rounded-[12px] bg-[linear-gradient(135deg,var(--accent-start),var(--accent-mid)_55%,var(--accent-end))] shadow-[0_0_18px_var(--accent-shadow)] transition-transform duration-300 ease-out"
+          className="pointer-events-none absolute bottom-1 top-1 w-[calc(50%-0.125rem)] rounded-[12px] bg-[image:var(--button-gradient)] shadow-[0_0_18px_var(--accent-shadow)] transition-transform duration-300 ease-out"
           style={{ transform: `translateX(${language === 'pt' ? '0%' : '100%'})` }}
         />
         {(['pt', 'en'] as const).map((option) => {
@@ -123,7 +123,7 @@ function DesktopRailButton({ href, icon, label, onClick, isActive = false, expan
         'group relative flex h-14 items-center overflow-hidden rounded-[20px] border border-[color:var(--nav-border)] bg-[var(--nav-bg)] text-[color:var(--text-main)] shadow-[0_14px_40px_rgba(0,0,0,0.16)] transition-[width,background-color,color] duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--accent-line)]/55',
         expanded ? 'w-44' : 'w-14',
         isActive
-          ? 'bg-[linear-gradient(135deg,var(--accent-start),var(--accent-mid)_55%,var(--accent-end))] text-white shadow-[0_0_28px_var(--accent-shadow)]'
+          ? 'bg-[image:var(--button-gradient)] text-white shadow-[0_0_28px_var(--accent-shadow)]'
           : '',
       ].join(' ')}
     >
@@ -458,7 +458,7 @@ export function SiteHeader({ content, effectiveTheme, language, themeMode, onSel
 
             <button
               aria-label={content.themeLabels[themeMode]}
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[color:var(--nav-border)] bg-[linear-gradient(135deg,var(--accent-start),var(--accent-mid)_55%,var(--accent-end))] text-white shadow-[0_0_22px_var(--accent-shadow)]"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[color:var(--nav-border)] bg-[image:var(--button-gradient)] text-white shadow-[0_0_22px_var(--accent-shadow)]"
               onClick={() => onSelectTheme(nextThemeMode)}
               type="button"
             >
@@ -471,7 +471,7 @@ export function SiteHeader({ content, effectiveTheme, language, themeMode, onSel
         <nav ref={mobileNavRef} className="fixed inset-x-3 bottom-3 z-30 flex gap-2 overflow-hidden rounded-[26px] border border-[color:var(--nav-border)] bg-[var(--nav-bg)] p-2 shadow-[0_18px_46px_rgba(0,0,0,0.18)] max-[420px]:gap-1.5 max-[420px]:p-1.5 max-[360px]:gap-1 [view-transition-name:none]" aria-label="Navegacao principal mobile">
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute left-0 bottom-2 top-2 rounded-[18px] bg-[linear-gradient(135deg,var(--accent-start),var(--accent-mid)_55%,var(--accent-end))] shadow-[0_0_22px_var(--accent-shadow)] transition-[transform,width,opacity] duration-300 ease-out max-[420px]:bottom-1.5 max-[420px]:top-1.5"
+            className="pointer-events-none absolute left-0 bottom-2 top-2 rounded-[18px] bg-[image:var(--button-gradient)] shadow-[0_0_22px_var(--accent-shadow)] transition-[transform,width,opacity] duration-300 ease-out max-[420px]:bottom-1.5 max-[420px]:top-1.5"
             style={{
               opacity: mobileIndicatorStyle.opacity,
               width: `${mobileIndicatorStyle.width}px`,
