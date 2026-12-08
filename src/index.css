@@ -8,6 +8,8 @@
  */
 
 :root {
+  /* Gradiente de botão com texto branco: tons mais fundos que o acento para manter contraste (AA) */
+  --button-gradient: linear-gradient(120deg, #1467b8 0%, #4453d6 55%, #6a3fd0 100%);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
 }
@@ -113,6 +115,8 @@
 
 /* Brilho que atravessa o botão principal no hover */
 .btn-shine {
+  background-image: var(--button-gradient) !important;
+  color: #fff !important;
   position: relative;
   overflow: hidden;
   isolation: isolate;
@@ -438,6 +442,64 @@ a.hero-stage__float:hover {
   }
 }
 
+/* ---------- Links do card de projeto ---------- */
+
+.card-links {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 1rem 1.1rem;
+}
+
+@media (min-width: 640px) {
+  .card-links {
+    padding: 1.1rem 1.25rem 1.25rem;
+  }
+}
+
+.card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.4rem;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--button-secondary-border);
+  background: var(--button-secondary-bg);
+  color: var(--button-secondary-text);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    transform 0.3s var(--ease-out),
+    border-color 0.2s ease;
+}
+
+.card-link:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-line);
+}
+
+.card-link--primary {
+  border-color: transparent;
+  background: var(--button-gradient);
+  color: #fff;
+}
+
+.card-link--ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--accent-soft);
+  padding-inline: 0.4rem;
+}
+
+.card-link--ghost:hover {
+  border-color: transparent;
+}
+
 /* ---------- Tecnologias ---------- */
 
 .stack-group__title {
@@ -738,7 +800,7 @@ a.hero-stage__float:hover {
 
 .project-modal__action--primary {
   border-color: transparent;
-  background: linear-gradient(120deg, var(--accent-start), var(--accent-mid) 55%, var(--accent-end));
+  background: var(--button-gradient);
   color: #fff;
   box-shadow: 0 12px 30px -10px var(--accent-shadow);
 }
