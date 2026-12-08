@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+﻿import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 
 import { FolderKanban, House, Mail, Monitor, MoonStar, Sparkles, SunMedium } from 'lucide-react'
@@ -46,7 +46,7 @@ function BrandMark({ sizeClass }: { sizeClass: string }) {
         sizeClass,
       ].join(' ')}
     >
-      <span className="font-[Space_Grotesk,Trebuchet_MS,sans-serif] text-[0.78rem] font-bold tracking-[0.08em]">DG</span>
+      <span className="font-[Space_Grotesk,Trebuchet_MS,sans-serif] text-[0.78rem] font-bold tracking-[0.08em]">DP</span>
     </span>
   )
 }
@@ -391,7 +391,7 @@ export function SiteHeader({ content, effectiveTheme, language, themeMode, onSel
               <BrandMark sizeClass="h-11 w-11" />
             </span>
             <span className="min-w-max whitespace-nowrap pr-6 opacity-100">
-              <strong className="block whitespace-nowrap text-[0.95rem] font-semibold">Danilo Gomes</strong>
+              <strong className="block whitespace-nowrap text-[0.95rem] font-semibold">Danilo Pontes</strong>
               <span className="block text-[0.72rem] uppercase tracking-[0.14em] text-[color:var(--text-muted)]">
                 {content.hero.role}
               </span>
@@ -446,7 +446,7 @@ export function SiteHeader({ content, effectiveTheme, language, themeMode, onSel
           <a className="inline-flex min-w-0 flex-1 items-center gap-3 text-[color:var(--text-main)] no-underline" href="#inicio">
             <BrandMark sizeClass="h-10 w-10 shrink-0" />
             <span className="min-w-0 pr-1">
-              <strong className="block text-sm font-semibold">Danilo Gomes</strong>
+              <strong className="block text-sm font-semibold">Danilo Pontes</strong>
               <span className="block truncate text-[0.68rem] uppercase tracking-[0.14em] text-[color:var(--text-muted)]">
                 {content.hero.role}
               </span>

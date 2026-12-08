@@ -1,4 +1,4 @@
-import type { Language, SiteContent } from '../../content'
+﻿import type { Language, SiteContent } from '../../content'
 
 export const githubUsername = 'danilodg'
 
@@ -46,7 +46,7 @@ export function getFallbackWeather(language: Language): WeatherData {
 
 export function getFallbackGitHub(previewContent: SiteContent['preview']): GitHubData {
   return {
-    name: 'Danilo Gomes',
+    name: 'Danilo Pontes',
     login: githubUsername,
     publicRepos: 9,
     followers: 5,

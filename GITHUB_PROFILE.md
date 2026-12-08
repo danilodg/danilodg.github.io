@@ -1,4 +1,4 @@
-# <img src="https://media.giphy.com/media/hvRJCLFzcasrR4ia7z/giphy.gif" width="28" alt="Ola" /> Danilo Gomes
+﻿# <img src="https://media.giphy.com/media/hvRJCLFzcasrR4ia7z/giphy.gif" width="28" alt="Ola" /> Danilo Pontes
 
 <p align="left">
   <strong>Desenvolvedor Full Stack</strong><br />
@@ -21,7 +21,7 @@
 
 ## Sobre mim
 
-Sou Danilo Gomes, desenvolvedor full stack do Para, apaixonado por tecnologia desde cedo.
+Sou Danilo Pontes, desenvolvedor full stack do Para, apaixonado por tecnologia desde cedo.
 Hoje foco em construir experiencias web modernas com visual forte, codigo organizado e solucao clara para cada negocio.
 
 - Formacao em desenvolvimento Full Stack pela Trybe
@@ -85,7 +85,7 @@ Aplicacao web para organizar contas, metas e fluxo de caixa no dia a dia.
 
 <p align="left">
   <a href="mailto:danilo.gomes.dg91@gmail.com">danilo.gomes.dg91@gmail.com</a><br />
-  <a href="https://github.com/danilodg">GitHub</a> •
+  <a href="https://github.com/danilodg">GitHub</a> â€¢
   <a href="https://www.linkedin.com/in/danilogomesdg">LinkedIn</a>
 </p>
 
