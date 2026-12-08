@@ -47,14 +47,31 @@
   font-size: 0.85rem;
   font-weight: 500;
   color: var(--text-main);
-  border: 1.5px solid transparent;
-  background:
-    linear-gradient(var(--chip-bg), var(--chip-bg)) padding-box,
-    conic-gradient(from var(--angle), var(--accent-start), var(--accent-end), transparent 40%, var(--accent-mid), var(--accent-start)) border-box;
+  border: 1px solid var(--chip-border);
+  background: var(--chip-bg);
+}
+
+/* Borda girando só no contorno (máscara): o fundo semitransparente não deixa o gradiente vazar por dentro */
+.hero-badge::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  padding: 1.5px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(from var(--angle), var(--accent-start), var(--accent-end), transparent 45%, transparent 60%, var(--accent-mid), var(--accent-start));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
 }
 
 .hero-badge__dot {
   position: relative;
+  flex: none;
   width: 0.55rem;
   height: 0.55rem;
   border-radius: 999px;
@@ -419,6 +436,34 @@ a.hero-stage__float:hover {
   .hero-stage__float {
     display: none;
   }
+}
+
+/* ---------- Tecnologias ---------- */
+
+.stack-group__title {
+  font: 600 0.72rem / 1 'IBM Plex Mono', monospace;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+}
+
+.stack-chip {
+  position: relative;
+  z-index: 2;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--chip-border);
+  background: var(--chip-bg);
+  font-size: 0.88rem;
+  color: var(--text-main);
+  transition:
+    border-color 0.2s ease,
+    transform 0.3s var(--ease-out);
+}
+
+.stack-chip:hover {
+  border-color: var(--accent-line);
+  transform: translateY(-2px);
 }
 
 /* ---------- Cartões ---------- */
@@ -801,7 +846,7 @@ a.hero-stage__float:hover {
 /* ---------- Animações (só com movimento permitido) ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
-  html.motion-ok .hero-badge,
+  html.motion-ok .hero-badge::before,
   html.motion-ok .card-conic::before {
     animation: spin-angle 6s linear infinite;
   }
