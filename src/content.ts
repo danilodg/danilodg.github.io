@@ -1,7 +1,7 @@
 import auralithUiImage from './assets/project-auralith-ui-real.png'
 import auralithStackImage from './assets/project-auralith-stack.svg'
 import devtechLandingImage from './assets/project-devtech-real.png'
-import landingTemplatesImage from './assets/project-landing-templates.svg'
+import landingTemplatesImage from './assets/project-landing-templates-real.png'
 
 export type Language = 'pt' | 'en'
 
@@ -37,6 +37,15 @@ export type SiteContent = {
     items: Array<{
       title: string
       description: string
+    }>
+  }
+  stackSection: {
+    label: string
+    title: string
+    intro: string
+    groups: Array<{
+      title: string
+      items: string[]
     }>
   }
   servicesSection: {
@@ -136,19 +145,20 @@ export type SiteContent = {
 }
 
 export const technologies = [
-  'JavaScript',
-  'TypeScript',
   'React',
+  'React Native',
+  'Expo',
+  'TypeScript',
   'Node.js',
-  'Express',
-  'Tailwind CSS',
-  'Vite',
-  'Supabase',
   'Python',
-  'C#',
-  'MySQL',
-  'Git',
-  'GitHub',
+  'Django',
+  'LiveKit',
+  'WebRTC',
+  'Twilio',
+  'PostgreSQL',
+  'Supabase',
+  'Tailwind CSS',
+  'Docker',
 ]
 
 export const siteContent: Record<Language, SiteContent> = {
@@ -195,6 +205,20 @@ export const siteContent: Record<Language, SiteContent> = {
         { title: 'Front-end', description: 'React, TypeScript, interfaces responsivas' },
         { title: 'Back-end', description: 'Node.js, APIs, integrações e regras de negócio' },
         { title: 'Entrega', description: 'Código limpo, manutenção simples e visual premium' },
+      ],
+    },
+    stackSection: {
+      label: 'Tecnologias',
+      title: 'Ferramentas que uso no dia a dia',
+      intro: 'Do front ao mobile, de chamadas de vídeo em tempo real ao banco de dados: tecnologias que já usei em produtos reais.',
+      groups: [
+        { title: 'Front-end', items: ['React', 'TypeScript', 'JavaScript', 'Vite', 'Tailwind CSS', 'TanStack Query', 'TanStack Router', 'Zustand', 'Zod', 'Tiptap', 'React Flow', 'Three.js', 'Material UI'] },
+        { title: 'Mobile', items: ['React Native', 'Expo', 'Expo Router', 'Reanimated', 'Expo Notifications', 'EAS'] },
+        { title: 'Tempo real, áudio e vídeo', items: ['LiveKit', 'WebRTC', 'Twilio', 'WebSockets', 'Django Channels', 'Redis'] },
+        { title: 'Back-end e APIs', items: ['Node.js', 'Express', 'Python', 'Django', 'Django REST Framework', 'JWT', 'OpenAPI', 'C#'] },
+        { title: 'Banco de dados', items: ['PostgreSQL', 'MySQL', 'Supabase'] },
+        { title: 'Qualidade e entrega', items: ['Vitest', 'Jest', 'Playwright', 'Pytest', 'MSW', 'Docker', 'GitHub Actions', 'Sentry', 'Git'] },
+        { title: 'IA e integrações', items: ['MCP (Model Context Protocol)', 'APIs REST', 'Webhooks'] },
       ],
     },
     servicesSection: {
@@ -400,6 +424,20 @@ export const siteContent: Record<Language, SiteContent> = {
         { title: 'Front-end', description: 'React, TypeScript, responsive interfaces' },
         { title: 'Back-end', description: 'Node.js, APIs, integrations, and business rules' },
         { title: 'Delivery', description: 'Clean code, simple maintenance, and premium visual quality' },
+      ],
+    },
+    stackSection: {
+      label: 'Technologies',
+      title: 'Tools I work with every day',
+      intro: 'From front-end to mobile, from real-time video calls to databases: technologies I have used in real products.',
+      groups: [
+        { title: 'Front-end', items: ['React', 'TypeScript', 'JavaScript', 'Vite', 'Tailwind CSS', 'TanStack Query', 'TanStack Router', 'Zustand', 'Zod', 'Tiptap', 'React Flow', 'Three.js', 'Material UI'] },
+        { title: 'Mobile', items: ['React Native', 'Expo', 'Expo Router', 'Reanimated', 'Expo Notifications', 'EAS'] },
+        { title: 'Real-time, audio and video', items: ['LiveKit', 'WebRTC', 'Twilio', 'WebSockets', 'Django Channels', 'Redis'] },
+        { title: 'Back-end and APIs', items: ['Node.js', 'Express', 'Python', 'Django', 'Django REST Framework', 'JWT', 'OpenAPI', 'C#'] },
+        { title: 'Databases', items: ['PostgreSQL', 'MySQL', 'Supabase'] },
+        { title: 'Quality and delivery', items: ['Vitest', 'Jest', 'Playwright', 'Pytest', 'MSW', 'Docker', 'GitHub Actions', 'Sentry', 'Git'] },
+        { title: 'AI and integrations', items: ['MCP (Model Context Protocol)', 'APIs REST', 'Webhooks'] },
       ],
     },
     servicesSection: {

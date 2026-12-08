@@ -37,8 +37,7 @@ export function HeroStage({
 }) {
   const slides: StageProject[] = projects
     .filter((project) => project.projectUrl || project.npmUrl || project.repositoryUrl)
-    .slice(0, 3)
-    .map((project) => ({
+        .map((project) => ({
       title: project.title,
       image: project.image,
       url: displayUrl(project.projectUrl ?? project.npmUrl ?? project.repositoryUrl ?? ''),

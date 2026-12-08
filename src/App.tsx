@@ -9,6 +9,7 @@ import { ProjectsSection } from './components/ProjectsSection'
 import { ServicesSection } from './components/ServicesSection'
 import { SiteFooter } from './components/SiteFooter'
 import { SiteHeader } from './components/SiteHeader'
+import { StackSection } from './components/StackSection'
 import { useMotionEffects } from './motion'
 
 type Theme = 'dark' | 'light'
@@ -380,6 +381,7 @@ function App() {
         <main>
           <HeroSection content={content} language={language} reducedEffects={reducedEffects} />
           <AboutSection content={content.about} />
+          <StackSection content={content.stackSection} />
           <ProjectsSection content={content.projectsSection} />
           <ServicesSection content={content.servicesSection} />
           <ContactSection content={content.contact} />
