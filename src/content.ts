@@ -72,6 +72,10 @@ export type SiteContent = {
     openProjectLabel: string
     openRepositoryLabel: string
     openNpmLabel: string
+    highlightsLabel: string
+    technologiesLabel: string
+    previousLabel: string
+    nextLabel: string
   }
   contact: {
     label: string
@@ -227,6 +231,10 @@ export const siteContent: Record<Language, SiteContent> = {
       openProjectLabel: 'Ver projeto',
       openRepositoryLabel: 'Ver repositório',
       openNpmLabel: 'Ver no npm',
+      highlightsLabel: 'Destaques',
+      technologiesLabel: 'Tecnologias',
+      previousLabel: 'Projeto anterior',
+      nextLabel: 'Próximo projeto',
       items: [
         {
           title: 'Auralith UI - biblioteca de componentes React',
@@ -428,6 +436,10 @@ export const siteContent: Record<Language, SiteContent> = {
       openProjectLabel: 'Open project',
       openRepositoryLabel: 'View repository',
       openNpmLabel: 'View on npm',
+      highlightsLabel: 'Highlights',
+      technologiesLabel: 'Technologies',
+      previousLabel: 'Previous project',
+      nextLabel: 'Next project',
       items: [
         {
           title: 'Auralith UI - React component library',

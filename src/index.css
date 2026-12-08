@@ -475,6 +475,329 @@ a.hero-stage__float:hover {
     linear-gradient(#000 0 0);
 }
 
+/* ---------- Modal de projeto ---------- */
+
+.project-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: var(--modal-overlay);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.project-modal[data-visible='true'] {
+  opacity: 1;
+}
+
+.project-modal__dialog {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  width: 100%;
+  max-width: 72rem;
+  max-height: min(90vh, 760px);
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid var(--panel-border);
+  background: var(--modal-bg);
+  color: var(--text-soft);
+  box-shadow:
+    0 40px 120px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  opacity: 0;
+  transform: translateY(28px) scale(0.96);
+  transition:
+    opacity 0.42s var(--ease-out),
+    transform 0.5s var(--ease-out);
+}
+
+.project-modal[data-visible='true'] .project-modal__dialog {
+  opacity: 1;
+  transform: none;
+}
+
+.project-modal__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 3;
+  display: inline-flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid var(--chip-border);
+  background: var(--modal-bg);
+  color: var(--text-main);
+  transition:
+    transform 0.3s var(--ease-out),
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.project-modal__close:hover {
+  transform: rotate(90deg);
+  border-color: var(--accent-line);
+  color: var(--accent-soft);
+}
+
+.project-modal__media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 30% 20%, var(--accent-shadow), transparent 55%),
+    radial-gradient(circle at 80% 90%, rgba(139, 102, 255, 0.18), transparent 50%),
+    var(--preview-inner-bg);
+  border-right: 1px solid var(--preview-divider);
+}
+
+.project-modal__frame {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--preview-panel-border);
+  background: var(--preview-panel-bg);
+  box-shadow: var(--preview-panel-hover-shadow);
+}
+
+.project-modal__chrome {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.85rem;
+  border-bottom: 1px solid var(--preview-divider);
+}
+
+.project-modal__url {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--preview-item-bg);
+  border: 1px solid var(--preview-item-border);
+  font: 500 0.72rem / 1.2 'IBM Plex Mono', monospace;
+  color: var(--text-soft);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.project-modal__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+}
+
+.project-modal__body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2rem 2rem 1.5rem;
+  background: var(--modal-bg);
+}
+
+.project-modal__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.project-modal__type {
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--chip-border);
+  background: var(--chip-bg);
+  font: 600 0.68rem / 1 'IBM Plex Mono', monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+}
+
+.project-modal__count {
+  font: 500 0.72rem / 1 'IBM Plex Mono', monospace;
+  color: var(--text-muted);
+}
+
+.project-modal__heading {
+  font: 600 0.7rem / 1 'IBM Plex Mono', monospace;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.project-modal__highlight {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 12px;
+  border: 1px solid var(--preview-item-border);
+  background: var(--preview-item-bg);
+  font-size: 0.92rem;
+  color: var(--text-soft);
+}
+
+.project-modal__highlight .proof-dot {
+  margin-top: 0.1rem;
+}
+
+.project-modal__chip {
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--chip-border);
+  background: var(--chip-bg);
+  font: 500 0.72rem / 1 'IBM Plex Mono', monospace;
+  letter-spacing: 0.08em;
+  color: var(--text-soft);
+}
+
+.project-modal__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border-radius: 10px;
+  border: 1px solid var(--button-secondary-border);
+  background: var(--button-secondary-bg);
+  color: var(--button-secondary-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    transform 0.3s var(--ease-out),
+    border-color 0.2s ease,
+    box-shadow 0.3s ease;
+}
+
+.project-modal__action:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-line);
+}
+
+.project-modal__action--primary {
+  border-color: transparent;
+  background: linear-gradient(120deg, var(--accent-start), var(--accent-mid) 55%, var(--accent-end));
+  color: #fff;
+  box-shadow: 0 12px 30px -10px var(--accent-shadow);
+}
+
+.project-modal__action--primary:hover {
+  border-color: transparent;
+  box-shadow: 0 16px 36px -10px var(--accent-shadow);
+}
+
+.project-modal__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 1.75rem;
+}
+
+.project-modal__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent-soft);
+}
+
+.project-modal__cta svg {
+  transition: transform 0.3s var(--ease-out);
+}
+
+.project-modal__cta:hover svg {
+  transform: translateX(4px);
+}
+
+.project-modal__nav {
+  display: inline-flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid var(--chip-border);
+  background: var(--chip-bg);
+  color: var(--text-main);
+  transition:
+    border-color 0.2s ease,
+    transform 0.3s var(--ease-out);
+}
+
+.project-modal__nav:hover {
+  border-color: var(--accent-line);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 1023px) {
+  .project-modal {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .project-modal__dialog {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    max-height: 92vh;
+    border-radius: 22px 22px 0 0;
+    transform: translateY(100%);
+  }
+
+  .project-modal__media {
+    padding: 1.25rem 1.25rem 1rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--preview-divider);
+  }
+
+  .project-modal__frame {
+    max-width: 34rem;
+  }
+
+  .project-modal__image {
+    aspect-ratio: 16 / 9;
+  }
+
+  .project-modal__body {
+    padding: 1.5rem 1.25rem 1.5rem;
+  }
+
+  .project-modal__close {
+    top: 0.75rem;
+    right: 0.75rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .project-modal__media {
+    padding: 3.5rem 1rem 1rem;
+  }
+
+  .project-modal__body .project-modal__meta {
+    padding-right: 3rem;
+  }
+}
+
 /* ---------- Animações (só com movimento permitido) ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
@@ -537,6 +860,15 @@ a.hero-stage__float:hover {
     animation: progress var(--slide-ms, 4200ms) linear both;
   }
 
+  html.motion-ok .project-modal[data-visible='true'] .modal-in {
+    animation: rise 0.6s var(--ease-out) both;
+    animation-delay: calc(var(--k, 0) * 60ms + 120ms);
+  }
+
+  html.motion-ok .project-modal__frame {
+    animation: rise-in 0.7s var(--ease-out) both;
+  }
+
   html.motion-ok [data-reveal] {
     opacity: 0;
     transform: translateY(26px);
@@ -578,6 +910,11 @@ a.hero-stage__float:hover {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .project-modal,
+  .project-modal__dialog {
+    transition: none;
   }
 
   .btn-shine::after,

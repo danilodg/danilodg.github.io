@@ -1,75 +1,61 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
-import { createPortal } from 'react-dom'
-import { Button, GlassPanel, SectionLabel, Tag } from 'auralith-ui'
+import { GlassPanel, SectionLabel, Tag } from 'auralith-ui'
 
 import type { SiteContent } from '../content'
-import {
-  sectionTitleClass,
-} from './ui'
+import { ProjectModal } from './ProjectModal'
+import { sectionTitleClass } from './ui'
+
+const closeDuration = 420
 
 export function ProjectsSection({ content }: { content: SiteContent['projectsSection'] }) {
-  const [selectedProject, setSelectedProject] = useState<SiteContent['projectsSection']['items'][number] | null>(null)
-  const [displayedProject, setDisplayedProject] = useState<SiteContent['projectsSection']['items'][number] | null>(null)
-  const [isRendered, setIsRendered] = useState(false)
+  const total = content.items.length
+  const [displayedIndex, setDisplayedIndex] = useState<number | null>(null)
   const [isVisible, setIsVisible] = useState(false)
+  const closeTimer = useRef<number | undefined>(undefined)
 
-  useEffect(() => {
-    if (selectedProject) {
-      const showTimer = window.setTimeout(() => {
-        setDisplayedProject(selectedProject)
-        setIsRendered(true)
-      }, 0)
-      const frame = window.requestAnimationFrame(() => {
-        window.requestAnimationFrame(() => setIsVisible(true))
-      })
-      return () => {
-        window.clearTimeout(showTimer)
-        window.cancelAnimationFrame(frame)
-      }
-    }
-
-    queueMicrotask(() => setIsVisible(false))
-    const hideTimer = window.setTimeout(() => {
-      setIsRendered(false)
-      setDisplayedProject(null)
-    }, 420)
-    return () => window.clearTimeout(hideTimer)
-  }, [selectedProject])
-
-  useEffect(() => {
-    if (!isRendered) return
-    const { overflow } = document.body.style
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.body.style.overflow = overflow
-    }
-  }, [isRendered])
-
-  useEffect(() => {
-    if (!selectedProject) return
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setSelectedProject(null)
-    }
-    window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [selectedProject])
-
-  function jumpToContact() {
-    const section = document.getElementById('contato')
-    if (section) {
-      section.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
-    setSelectedProject(null)
+  function open(index: number) {
+    window.clearTimeout(closeTimer.current)
+    setDisplayedIndex(index)
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => setIsVisible(true))
+    })
   }
 
-  function openProject(url: string) {
-    if (url.startsWith('http://') || url.startsWith('https://')) {
-      window.open(url, '_blank', 'noopener,noreferrer')
-      return
-    }
+  useEffect(() => () => window.clearTimeout(closeTimer.current), [])
 
-    window.location.assign(url)
+  const isOpen = displayedIndex !== null
+
+  useEffect(() => {
+    if (!isOpen) return
+    const { overflow, paddingRight } = document.body.style
+    const scrollbar = window.innerWidth - document.documentElement.clientWidth
+    document.body.style.overflow = 'hidden'
+    if (scrollbar > 0) document.body.style.paddingRight = `${scrollbar}px`
+    return () => {
+      document.body.style.overflow = overflow
+      document.body.style.paddingRight = paddingRight
+    }
+  }, [isOpen])
+
+  const close = useCallback(() => {
+    setIsVisible(false)
+    window.clearTimeout(closeTimer.current)
+    closeTimer.current = window.setTimeout(() => setDisplayedIndex(null), closeDuration)
+  }, [])
+
+  const navigate = useCallback(
+    (direction: 1 | -1) => {
+      setDisplayedIndex((current) => (current === null ? current : (current + direction + total) % total))
+    },
+    [total],
+  )
+
+  function jumpToContact() {
+    close()
+    window.setTimeout(() => {
+      document.getElementById('contato')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }, 120)
   }
 
   return (
@@ -85,7 +71,7 @@ export function ProjectsSection({ content }: { content: SiteContent['projectsSec
             className={`project-card group h-full text-left ${index === 0 ? 'card-conic' : ''}`}
             data-reveal
             key={project.title}
-            onClick={() => setSelectedProject(project)}
+            onClick={() => open(index)}
             style={{ '--k': index % 2 } as CSSProperties}
             type="button"
           >
@@ -127,105 +113,18 @@ export function ProjectsSection({ content }: { content: SiteContent['projectsSec
         ))}
       </div>
 
-      {isRendered && displayedProject
-        ? createPortal(
-            <div
-              aria-modal="true"
-              className={`fixed inset-0 z-[120] flex items-center justify-center px-4 py-6 transition-[opacity,backdrop-filter] duration-300 ease-out sm:py-8 ${
-                isVisible ? 'bg-[var(--modal-overlay)] opacity-100 backdrop-blur-[3px]' : 'bg-black/0 opacity-0 backdrop-blur-0'
-              }`}
-              onClick={() => setSelectedProject(null)}
-              role="dialog"
-            >
-              <div
-                className={`max-h-[92vh] w-full max-w-6xl overflow-hidden rounded-[20px] border border-[color:var(--panel-border)] bg-[var(--modal-bg)] shadow-[var(--panel-shadow)] transition-[transform,opacity] duration-[420ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                  isVisible ? 'translate-y-0 scale-100 opacity-100' : 'translate-y-8 scale-[0.96] opacity-0'
-                }`}
-                onClick={(event) => event.stopPropagation()}
-              >
-                <div className="grid lg:grid-cols-[1.45fr_0.85fr]">
-                  <div className="relative min-h-72 bg-[var(--modal-bg)] lg:min-h-[620px]">
-                    <img
-                      alt={displayedProject.title}
-                      className="h-full w-full object-cover"
-                      src={displayedProject.image}
-                    />
-                    <div className="absolute inset-0 bg-[image:var(--modal-image-overlay)]" />
-                    <Tag className="absolute bottom-5 left-5 rounded-full border-white/20 bg-[var(--modal-tag-bg)] px-3 py-1.5 text-xs tracking-[0.12em] text-white">
-                      {displayedProject.type}
-                    </Tag>
-                  </div>
-
-                  <div className="flex max-h-[92vh] flex-col overflow-y-auto bg-[var(--modal-bg)] p-5 sm:p-6">
-                <div className="flex items-start justify-between gap-4">
-                  <div className="min-w-0">
-                    <SectionLabel>{content.featuredLabel}</SectionLabel>
-                    <h3 className="mt-4 [font-family:Space_Grotesk,Trebuchet_MS,sans-serif] text-[1.75rem] font-bold leading-tight text-[color:var(--text-main)]">
-                      {displayedProject.title}
-                    </h3>
-                  </div>
-
-                  <button
-                    aria-label={content.closeModal}
-                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[color:var(--chip-border)] bg-[var(--chip-bg)] text-[color:var(--text-main)] transition hover:-translate-y-0.5 hover:border-[color:var(--accent-line)] hover:text-[color:var(--accent-soft)]"
-                    onClick={() => setSelectedProject(null)}
-                    type="button"
-                  >
-                    <svg aria-hidden="true" className="h-5 w-5" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="1.8" viewBox="0 0 24 24">
-                      <path d="M6 6l12 12M18 6 6 18" />
-                    </svg>
-                  </button>
-                </div>
-
-                <p className="mt-5 text-[color:var(--text-soft)]">{displayedProject.details}</p>
-
-                <div className="mt-6 flex flex-wrap gap-2.5">
-                  {displayedProject.technologies.map((technology) => (
-                    <Tag className="rounded-full border-[color:var(--chip-border)] bg-[var(--chip-bg)] px-3 py-2 text-xs tracking-[0.12em]" key={technology}>
-                      {technology}
-                    </Tag>
-                  ))}
-                </div>
-
-                <div className="mt-8 space-y-3">
-                  {displayedProject.highlights.map((highlight) => (
-                    <div className="flex items-start gap-3" key={highlight}>
-                      <span className="mt-2 h-2.5 w-2.5 rounded-full bg-[linear-gradient(135deg,var(--accent-start),var(--accent-end))] shadow-[0_0_16px_var(--accent-shadow)]" />
-                      <p className="text-sm text-[color:var(--text-soft)]">{highlight}</p>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mt-8 flex flex-wrap gap-2">
-                  {displayedProject.projectUrl ? (
-                    <Button onClick={() => displayedProject.projectUrl && openProject(displayedProject.projectUrl)} type="button">
-                      {displayedProject.projectLabel ?? content.openProjectLabel}
-                    </Button>
-                  ) : null}
-
-                  {displayedProject.repositoryUrl ? (
-                    <Button onClick={() => displayedProject.repositoryUrl && openProject(displayedProject.repositoryUrl)} type="button" variant="secondary">
-                      {content.openRepositoryLabel}
-                    </Button>
-                  ) : null}
-
-                  {displayedProject.npmUrl ? (
-                    <Button onClick={() => displayedProject.npmUrl && openProject(displayedProject.npmUrl)} type="button" variant="secondary">
-                      {content.openNpmLabel}
-                    </Button>
-                  ) : null}
-
-                  <Button onClick={jumpToContact} type="button" variant="secondary">
-                    {content.cta}
-                  </Button>
-                </div>
-                  </div>
-                </div>
-              </div>
-            </div>,
-            document.body,
-          )
-        : null}
+      {displayedIndex !== null ? (
+        <ProjectModal
+          content={content}
+          index={displayedIndex}
+          onClose={close}
+          onContact={jumpToContact}
+          onNavigate={navigate}
+          project={content.items[displayedIndex]}
+          total={total}
+          visible={isVisible}
+        />
+      ) : null}
     </section>
   )
 }
