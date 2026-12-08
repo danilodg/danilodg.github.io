@@ -29,3 +29,9 @@
 - For library/framework documentation, query Context7 first.
 - If Context7 is missing or outdated for the topic, then use official web docs.
 - After relying on non-Context7 docs, note a Context7 coverage gap for future update.
+
+## Motion (inspirado em zteams.com.br)
+- `src/motion.ts` (`useMotionEffects`): revela `[data-reveal]` ao rolar (atraso por `--k`) e liga o brilho `.spotlight` que segue o mouse.
+- As animações só rodam com `html.motion-ok` (posta cedo em `index.html`) e sem `prefers-reduced-motion`; aparelho fraco (`reducedEffects` em `App.tsx`) desliga tudo.
+- Hero: `HeroSection.tsx` (palavras com blur, frase rotativa, marquee) + `hero/HeroStage.tsx` (palco 3D com prints reais, cartões GitHub/npm com dados ao vivo).
+- SEO: meta/OG/canonical/JSON-LD em `index.html`; `public/robots.txt`, `public/sitemap.xml`, `public/404.html`, `public/og-image.png`.

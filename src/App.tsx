@@ -9,6 +9,7 @@ import { ProjectsSection } from './components/ProjectsSection'
 import { ServicesSection } from './components/ServicesSection'
 import { SiteFooter } from './components/SiteFooter'
 import { SiteHeader } from './components/SiteHeader'
+import { useMotionEffects } from './motion'
 
 type Theme = 'dark' | 'light'
 type ThemeMode = Theme | 'system'
@@ -225,6 +226,7 @@ function App() {
   const [reducedEffects, setReducedEffects] = useState(getInitialReducedEffects)
 
   const theme = themeMode === 'system' ? systemTheme : themeMode
+  useMotionEffects(!reducedEffects)
   const content = useMemo(() => siteContent[language], [language])
 
   useEffect(() => {
@@ -378,8 +380,8 @@ function App() {
         <main>
           <HeroSection content={content} language={language} reducedEffects={reducedEffects} />
           <AboutSection content={content.about} />
-          <ServicesSection content={content.projectsSection} />
-          <ProjectsSection content={content.servicesSection} />
+          <ProjectsSection content={content.projectsSection} />
+          <ServicesSection content={content.servicesSection} />
           <ContactSection content={content.contact} />
         </main>
 

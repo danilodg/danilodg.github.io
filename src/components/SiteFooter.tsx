@@ -28,7 +28,7 @@ function LinkedInIcon() {
 export function SiteFooter({ content }: { content: SiteContent['footer'] }) {
   return (
     <footer className="mt-12 lg:mt-16">
-      <GlassPanel className="grid gap-4 p-4 sm:p-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-end">
+      <GlassPanel data-reveal className="spotlight grid gap-4 p-4 sm:p-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-end">
         <div className="max-w-[34rem]">
           <SectionLabel>{content.label}</SectionLabel>
           <h2 className="mt-4 [font-family:Space_Grotesk,Trebuchet_MS,sans-serif] text-[clamp(1.6rem,4vw,2.5rem)] font-bold leading-[1.02] tracking-[-0.03em] text-[color:var(--text-main)]">
