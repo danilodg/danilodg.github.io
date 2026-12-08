@@ -14,6 +14,11 @@
   --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
+/* Marca "D partido": no tema claro o ciano inicial escurece para manter contraste. */
+[data-theme='light'] {
+  --brand-mark-start: #0ba7dc;
+}
+
 @property --angle {
   syntax: '<angle>';
   inherits: false;
