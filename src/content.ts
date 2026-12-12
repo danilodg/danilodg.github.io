@@ -199,12 +199,13 @@ export const siteContent: Record<Language, SiteContent> = {
       title: 'Desenvolvimento sob medida com foco em clareza e resultado',
       paragraphs: [
         'Sou Danilo, desenvolvedor full stack com foco em criar produtos digitais que unem interface forte, organização técnica e boa experiência de uso.',
-        'Meu objetivo é transformar ideias em sistemas bem resolvidos, com front-end moderno, back-end confiável e estrutura pronta para evoluir.',
+        'Hoje sou desenvolvedor full stack no Grupo FRZ, onde trabalho no zTeams (backend em Python/Django, front-end em React e app mobile em React Native/Expo) e no app mobile do zSales CRM.',
+        'Fora do trabalho, mantenho projetos abertos como a biblioteca Auralith UI e o CLI create-auralith-app, publicados no npm.',
       ],
       items: [
         { title: 'Front-end', description: 'React, TypeScript, interfaces responsivas' },
         { title: 'Back-end', description: 'Node.js, APIs, integrações e regras de negócio' },
-        { title: 'Entrega', description: 'Código limpo, manutenção simples e visual premium' },
+        { title: 'Mobile', description: 'React Native, Expo, apps Android e iOS' },
       ],
     },
     stackSection: {
@@ -418,12 +419,13 @@ export const siteContent: Record<Language, SiteContent> = {
       title: 'Custom development focused on clarity and results',
       paragraphs: [
         'I am Danilo, a full stack developer focused on building digital products that combine strong interfaces, solid technical structure, and a smooth user experience.',
-        'My goal is to turn ideas into well-crafted systems with modern front-end, reliable back-end, and an architecture ready to grow.',
+        'I currently work as a full stack developer at Grupo FRZ, on zTeams (Python/Django back end, React front end and a React Native/Expo mobile app) and on the zSales CRM mobile app.',
+        'Outside work I maintain open source projects such as the Auralith UI component library and the create-auralith-app CLI, both published on npm.',
       ],
       items: [
         { title: 'Front-end', description: 'React, TypeScript, responsive interfaces' },
         { title: 'Back-end', description: 'Node.js, APIs, integrations, and business rules' },
-        { title: 'Delivery', description: 'Clean code, simple maintenance, and premium visual quality' },
+        { title: 'Mobile', description: 'React Native, Expo, Android and iOS apps' },
       ],
     },
     stackSection: {
