@@ -120,75 +120,78 @@ export function ProjectModal({ content, project, index, total, visible, onClose,
         </div>
 
         <div className="project-modal__body" key={`body-${project.title}`}>
-          <div className="project-modal__meta modal-in" style={stagger(0)}>
-            <span className="project-modal__type">{project.type}</span>
-            <span className="project-modal__count">
-              {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
-            </span>
+          <div className="project-modal__scroll">
+            <div className="project-modal__meta modal-in" style={stagger(0)}>
+              <span className="project-modal__type">{project.type}</span>
+              <span className="project-modal__count">
+                {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+              </span>
+            </div>
+
+            <h3
+              className="modal-in mt-4 pr-10 [font-family:Space_Grotesk,Trebuchet_MS,sans-serif] text-[clamp(1.5rem,3vw,2rem)] font-bold leading-tight text-[color:var(--text-main)]"
+              id={titleId}
+              style={stagger(1)}
+            >
+              {project.title}
+            </h3>
+
+            <p className="modal-in mt-4 text-[0.98rem] leading-relaxed text-[color:var(--text-soft)]" style={stagger(2)}>
+              {project.details}
+            </p>
+
+            <div className="modal-in mt-6 flex flex-wrap gap-2" style={stagger(3)}>
+              {project.projectUrl ? (
+                <a className="project-modal__action project-modal__action--primary btn-shine" href={project.projectUrl} rel="noopener noreferrer" target="_blank">
+                  {project.projectLabel ?? content.openProjectLabel}
+                  <ArrowIcon direction="up-right" />
+                </a>
+              ) : null}
+              {project.repositoryUrl ? (
+                <a
+                  className={`project-modal__action ${project.projectUrl ? '' : 'project-modal__action--primary btn-shine'}`}
+                  href={project.repositoryUrl}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <GitHubIcon />
+                  {content.openRepositoryLabel}
+                </a>
+              ) : null}
+              {project.npmUrl ? (
+                <a className="project-modal__action" href={project.npmUrl} rel="noopener noreferrer" target="_blank">
+                  <span className="hero-stage__npm" aria-hidden="true">
+                    npm
+                  </span>
+                  {content.openNpmLabel}
+                </a>
+              ) : null}
+            </div>
+
+            <section className="modal-in mt-7" style={stagger(4)}>
+              <h4 className="project-modal__heading">{content.highlightsLabel}</h4>
+              <ul className="mt-3 grid gap-2.5">
+                {project.highlights.map((highlight) => (
+                  <li className="project-modal__highlight" key={highlight}>
+                    <span aria-hidden="true" className="proof-dot" />
+                    {highlight}
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <section className="modal-in mt-7" style={stagger(5)}>
+              <h4 className="project-modal__heading">{content.technologiesLabel}</h4>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {project.technologies.map((technology) => (
+                  <li className="project-modal__chip" key={technology}>
+                    {technology}
+                  </li>
+                ))}
+              </ul>
+            </section>
+
           </div>
-
-          <h3
-            className="modal-in mt-4 pr-10 [font-family:Space_Grotesk,Trebuchet_MS,sans-serif] text-[clamp(1.5rem,3vw,2rem)] font-bold leading-tight text-[color:var(--text-main)]"
-            id={titleId}
-            style={stagger(1)}
-          >
-            {project.title}
-          </h3>
-
-          <p className="modal-in mt-4 text-[0.98rem] leading-relaxed text-[color:var(--text-soft)]" style={stagger(2)}>
-            {project.details}
-          </p>
-
-          <div className="modal-in mt-6 flex flex-wrap gap-2" style={stagger(3)}>
-            {project.projectUrl ? (
-              <a className="project-modal__action project-modal__action--primary btn-shine" href={project.projectUrl} rel="noopener noreferrer" target="_blank">
-                {project.projectLabel ?? content.openProjectLabel}
-                <ArrowIcon direction="up-right" />
-              </a>
-            ) : null}
-            {project.repositoryUrl ? (
-              <a
-                className={`project-modal__action ${project.projectUrl ? '' : 'project-modal__action--primary btn-shine'}`}
-                href={project.repositoryUrl}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <GitHubIcon />
-                {content.openRepositoryLabel}
-              </a>
-            ) : null}
-            {project.npmUrl ? (
-              <a className="project-modal__action" href={project.npmUrl} rel="noopener noreferrer" target="_blank">
-                <span className="hero-stage__npm" aria-hidden="true">
-                  npm
-                </span>
-                {content.openNpmLabel}
-              </a>
-            ) : null}
-          </div>
-
-          <section className="modal-in mt-7" style={stagger(4)}>
-            <h4 className="project-modal__heading">{content.highlightsLabel}</h4>
-            <ul className="mt-3 grid gap-2.5">
-              {project.highlights.map((highlight) => (
-                <li className="project-modal__highlight" key={highlight}>
-                  <span aria-hidden="true" className="proof-dot" />
-                  {highlight}
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <section className="modal-in mt-7" style={stagger(5)}>
-            <h4 className="project-modal__heading">{content.technologiesLabel}</h4>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {project.technologies.map((technology) => (
-                <li className="project-modal__chip" key={technology}>
-                  {technology}
-                </li>
-              ))}
-            </ul>
-          </section>
 
           <div className="project-modal__footer modal-in" style={stagger(6)}>
             <button className="project-modal__cta" onClick={onContact} type="button">
