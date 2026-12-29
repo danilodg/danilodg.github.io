@@ -1,5 +1,7 @@
 import auralithUiImage from './assets/project-auralith-ui-real.png'
 import auralithStackImage from './assets/project-auralith-stack.svg'
+import contadoImage from './assets/project-contado-real.png'
+import shellnodImage from './assets/project-shellnod-real.png'
 import devtechLandingImage from './assets/project-devtech-real.png'
 import landingTemplatesImage from './assets/project-landing-templates-real.png'
 
@@ -262,6 +264,36 @@ export const siteContent: Record<Language, SiteContent> = {
       nextLabel: 'Próximo projeto',
       items: [
         {
+          title: 'Contado - finanças pessoais no celular e no computador',
+          type: 'App grátis',
+          summary: 'App grátis que mostra quanto sobrou no mês. No Android, o aviso do banco vira lançamento com um toque.',
+          image: contadoImage,
+          technologies: ['React', 'TypeScript', 'Vite', 'Capacitor', 'Vitest'],
+          details: 'Criei o Contado para responder quanto sobra depois das contas. Ele lê os avisos do banco no Android, liga o celular ao computador por QR e funciona sem criar conta e sem nuvem.',
+          projectUrl: 'https://danilodg.github.io/contado-app/',
+          projectLabel: 'Ver site',
+          highlights: [
+            'Compra ou Pix registrado a partir do aviso do banco',
+            'Celular e computador ligados por QR',
+            'Sem cadastro, sem senha do banco e com bloqueio por digital no Android',
+          ],
+        },
+        {
+          title: 'ShellNod - central para agentes de código',
+          type: 'Em breve',
+          summary: 'Reúne Claude Code, Codex e OpenCode e chama você quando um agente pergunta ou termina.',
+          image: shellnodImage,
+          technologies: ['Electron', 'Node.js', 'React Native', 'Expo', 'WebSockets'],
+          details: 'Estou criando o ShellNod para quem trabalha com vários agentes ao mesmo tempo. Quando o Claude Code ou o Codex pergunta, um cartão abre na tela e a resposta sai dali ou do celular. Para Windows e Linux, com app para Android.',
+          projectUrl: 'https://danilodg.github.io/shellnod/',
+          projectLabel: 'Ver site',
+          highlights: [
+            'Perguntas do Claude Code e do Codex respondidas por cartão',
+            'Todos os terminais numa tela só, em colunas ou grade',
+            'O agente continua mesmo com o programa fechado',
+          ],
+        },
+        {
           title: 'Auralith UI - biblioteca de componentes React',
           type: 'Design system',
           summary: 'Biblioteca publicada no npm com componentes, tokens visuais e documentação integrada.',
@@ -481,6 +513,36 @@ export const siteContent: Record<Language, SiteContent> = {
       previousLabel: 'Previous project',
       nextLabel: 'Next project',
       items: [
+        {
+          title: 'Contado - personal finance on phone and computer',
+          type: 'Free app',
+          summary: 'A free app that shows how much is left this month. On Android, a bank notification becomes an entry with one tap.',
+          image: contadoImage,
+          technologies: ['React', 'TypeScript', 'Vite', 'Capacitor', 'Vitest'],
+          details: 'I built Contado to answer how much is left after the bills. It reads bank notifications on Android, pairs phone and computer with a QR code, and works with no account and no cloud.',
+          projectUrl: 'https://danilodg.github.io/contado-app/',
+          projectLabel: 'View site',
+          highlights: [
+            'Purchases and Pix transfers logged from bank notifications',
+            'Phone and computer paired with a QR code',
+            'No sign-up, no bank password, and fingerprint lock on Android',
+          ],
+        },
+        {
+          title: 'ShellNod - a hub for coding agents',
+          type: 'Coming soon',
+          summary: 'Brings Claude Code, Codex and OpenCode together and calls you when an agent asks or finishes.',
+          image: shellnodImage,
+          technologies: ['Electron', 'Node.js', 'React Native', 'Expo', 'WebSockets'],
+          details: 'I am building ShellNod for people who run several agents at once. When Claude Code or Codex asks something, a card opens on screen and you answer right there or from your phone. For Windows and Linux, with an Android app.',
+          projectUrl: 'https://danilodg.github.io/shellnod/',
+          projectLabel: 'View site',
+          highlights: [
+            'Claude Code and Codex questions answered from a card',
+            'Every terminal on one screen, in columns or a grid',
+            'Agents keep running even when the app is closed',
+          ],
+        },
         {
           title: 'Auralith UI - React component library',
           type: 'Design system',
