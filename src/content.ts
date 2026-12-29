@@ -3,7 +3,6 @@ import auralithStackImage from './assets/project-auralith-stack.svg'
 import contadoImage from './assets/project-contado-real.png'
 import shellnodImage from './assets/project-shellnod-real.png'
 import devtechLandingImage from './assets/project-devtech-real.png'
-import landingTemplatesImage from './assets/project-landing-templates-real.png'
 
 export type Language = 'pt' | 'en'
 
@@ -341,20 +340,6 @@ export const siteContent: Record<Language, SiteContent> = {
             'Layout responsivo com identidade visual própria',
           ],
         },
-        {
-          title: 'Landing Pages Templates',
-          type: 'Builder web',
-          summary: 'Projeto para criar landing pages com wizard em etapas, temas visuais e preview em tempo real.',
-          image: landingTemplatesImage,
-          technologies: ['React', 'TypeScript', 'Vite', 'Material UI'],
-          details: 'Desenvolvi um construtor de landing pages com configuração guiada, variações de layout e personalização visual para acelerar entregas.',
-          repositoryUrl: 'https://github.com/danilodg/landing-pages-templates',
-          highlights: [
-            'Wizard com etapas de negócio, estilo, layout e conteúdo',
-            'Preview dinâmico da landing com seções completas',
-            'Arquitetura pronta para evoluir novos templates',
-          ],
-        },
       ],
     },
     contact: {
@@ -589,20 +574,6 @@ export const siteContent: Record<Language, SiteContent> = {
             'Services, value props, and clear call-to-action sections',
             'Lead capture integrated with Supabase',
             'Responsive layout with a distinct visual identity',
-          ],
-        },
-        {
-          title: 'Landing Pages Templates',
-          type: 'Web builder',
-          summary: 'A project to build landing pages with a guided wizard, visual styles, and real-time preview.',
-          image: landingTemplatesImage,
-          technologies: ['React', 'TypeScript', 'Vite', 'Material UI'],
-          details: 'I developed a landing page builder with step-by-step configuration, layout variations, and visual customization to speed up deliveries.',
-          repositoryUrl: 'https://github.com/danilodg/landing-pages-templates',
-          highlights: [
-            'Wizard with business type, style, layout, and content steps',
-            'Dynamic landing preview with complete sections',
-            'Architecture ready to evolve with new templates',
           ],
         },
       ],
