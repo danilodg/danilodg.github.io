@@ -2,6 +2,7 @@ import auralithUiImage from './assets/project-auralith-ui-real.png'
 import auralithStackImage from './assets/project-auralith-stack.svg'
 import contadoImage from './assets/project-contado-real.png'
 import shellnodImage from './assets/project-shellnod-real.png'
+import shellnodCover from './assets/project-shellnod-devices.png'
 import devtechLandingImage from './assets/project-devtech-real.png'
 
 export type Language = 'pt' | 'en'
@@ -14,9 +15,12 @@ export type SiteContent = {
   languageLabel: string
   languageOptions: Record<Language, string>
   nav: {
+    menuLabel: string
+    home: string
+    projects: string
+    experience: string
     about: string
     services: string
-    projects: string
     contact: string
   }
   hero: {
@@ -34,29 +38,43 @@ export type SiteContent = {
   about: {
     label: string
     title: string
+    photoAlt: string
     paragraphs: string[]
-    items: Array<{
-      title: string
-      description: string
-    }>
+    facts: Array<{ label: string; value: string }>
   }
   stackSection: {
-    label: string
     title: string
     intro: string
+    alsoLabel: string
     groups: Array<{
       title: string
-      items: string[]
+      description: string
+      main: string[]
+      also: string[]
+    }>
+  }
+  experienceSection: {
+    label: string
+    title: string
+    items: Array<{
+      company: string
+      role: string
+      period: string
+      products: Array<{
+        name: string
+        description: string
+        links: Array<{ label: string; url: string }>
+      }>
     }>
   }
   servicesSection: {
     label: string
     title: string
-    items: Array<{
+    intro: string
+    groups: Array<{
       title: string
-      category: string
-      description: string
-      highlights: string[]
+      items: Array<{ title: string; description: string }>
+      link: { label: string; url: string }
     }>
   }
   projectsSection: {
@@ -71,6 +89,8 @@ export type SiteContent = {
       type: string
       summary: string
       image: string
+      /** Só os aparelhos, para o cartão do projeto principal */
+      cover?: string
       technologies: string[]
       details: string
       highlights: string[]
@@ -91,12 +111,6 @@ export type SiteContent = {
     label: string
     title: string
     intro: string
-    responseTitle: string
-    responseText: string
-    focusTitle: string
-    focusText: string
-    directChannelTitle: string
-    directChannelFallback: string
     whatsappCta: string
     whatsappMessage: string
     emailCta: string
@@ -127,11 +141,7 @@ export type SiteContent = {
     submitting: string
   }
   footer: {
-    label: string
-    title: string
-    description: string
-    availability: string
-    whatsappMessage: string
+    text: string
   }
   stage: {
     browserLabel: string
@@ -178,9 +188,12 @@ export const siteContent: Record<Language, SiteContent> = {
       en: 'EN',
     },
     nav: {
-      about: 'Home',
-      services: 'Serviços',
+      menuLabel: 'Menu principal',
+      home: 'Início',
       projects: 'Projetos',
+      experience: 'Experiência',
+      about: 'Sobre',
+      services: 'Serviços',
       contact: 'Contato',
     },
     hero: {
@@ -188,7 +201,7 @@ export const siteContent: Record<Language, SiteContent> = {
       badge: 'Disponível para novos projetos',
       role: 'Desenvolvedor Full Stack',
       rotatingPrefix: 'Crio',
-      rotatingWords: ['interfaces marcantes', 'APIs confiáveis', 'design systems', 'landing pages que convertem'],
+      rotatingWords: ['interfaces marcantes', 'APIs confiáveis', 'design systems', 'sites que convertem'],
       description: 'Do layout ao deploy: React, TypeScript e Node.js para tirar ideias do papel com código organizado e cara de produto.',
       proof: ['2 pacotes publicados no npm', 'Front-end e back-end no mesmo projeto', 'Responsivo do desktop ao celular'],
       primaryCta: 'Ver projetos',
@@ -197,60 +210,125 @@ export const siteContent: Record<Language, SiteContent> = {
     },
     about: {
       label: 'Sobre mim',
-      title: 'Desenvolvimento sob medida com foco em clareza e resultado',
+      title: 'Eu cuido do produto inteiro',
+      photoAlt: 'Foto de Danilo Pontes',
       paragraphs: [
-        'Sou Danilo, desenvolvedor full stack com foco em criar produtos digitais que unem interface forte, organização técnica e boa experiência de uso.',
-        'Hoje sou desenvolvedor full stack no Grupo FRZ, onde trabalho no zTeams (backend em Python/Django, front-end em React e app mobile em React Native/Expo) e no app mobile do zSales CRM.',
-        'Fora do trabalho, mantenho projetos abertos como a biblioteca Auralith UI e o CLI create-auralith-app, publicados no npm.',
+        'Sou Danilo, desenvolvedor full stack em Belém do Pará. Faço a tela que a pessoa usa, o servidor por trás dela e o aplicativo no celular.',
+        'No Grupo FRZ trabalho no zTeams e no aplicativo do zSales. Nas horas livres crio meus próprios produtos: o ShellNod, o Contado e a biblioteca Auralith UI.',
       ],
-      items: [
-        { title: 'Front-end', description: 'React, TypeScript, interfaces responsivas' },
-        { title: 'Back-end', description: 'Node.js, APIs, integrações e regras de negócio' },
-        { title: 'Mobile', description: 'React Native, Expo, apps Android e iOS' },
+      facts: [
+        { label: 'Hoje', value: 'Full stack no Grupo FRZ' },
+        { label: 'Onde moro', value: 'Belém, Pará' },
+        { label: 'Projeto principal', value: 'ShellNod' },
       ],
     },
     stackSection: {
-      label: 'Tecnologias',
-      title: 'Ferramentas que uso no dia a dia',
-      intro: 'Do front ao mobile, de chamadas de vídeo em tempo real ao banco de dados: tecnologias que já usei em produtos reais.',
+      title: 'Com o que eu trabalho',
+      intro: 'Em destaque, o que mais uso.',
+      alsoLabel: 'Também uso',
       groups: [
-        { title: 'Front-end', items: ['React', 'TypeScript', 'JavaScript', 'Vite', 'Tailwind CSS', 'TanStack Query', 'TanStack Router', 'Zustand', 'Zod', 'Tiptap', 'React Flow', 'Three.js', 'Material UI'] },
-        { title: 'Mobile', items: ['React Native', 'Expo', 'Expo Router', 'Reanimated', 'Expo Notifications', 'EAS'] },
-        { title: 'Tempo real, áudio e vídeo', items: ['LiveKit', 'WebRTC', 'Twilio', 'WebSockets', 'Django Channels', 'Redis'] },
-        { title: 'Back-end e APIs', items: ['Node.js', 'Express', 'Python', 'Django', 'Django REST Framework', 'JWT', 'OpenAPI', 'C#'] },
-        { title: 'Banco de dados', items: ['PostgreSQL', 'MySQL', 'Supabase'] },
-        { title: 'Qualidade e entrega', items: ['Vitest', 'Jest', 'Playwright', 'Pytest', 'MSW', 'Docker', 'GitHub Actions', 'Sentry', 'Git'] },
-        { title: 'IA e integrações', items: ['MCP (Model Context Protocol)', 'APIs REST', 'Webhooks'] },
+        {
+          title: 'Sites e sistemas',
+          description: 'Telas rápidas e fáceis de usar, no computador e no celular.',
+          main: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'TanStack Query'],
+          also: ['JavaScript', 'TanStack Router', 'Zustand', 'Zod', 'Tiptap', 'React Flow', 'Three.js', 'Material UI'],
+        },
+        {
+          title: 'Aplicativos',
+          description: 'Apps para Android, iPhone e computador.',
+          main: ['React Native', 'Expo', 'Electron'],
+          also: ['Expo Router', 'Reanimated', 'Expo Notifications', 'EAS', 'Capacitor'],
+        },
+        {
+          title: 'Servidor e dados',
+          description: 'A parte que guarda, protege e entrega as informações.',
+          main: ['Python', 'Django', 'Node.js', 'PostgreSQL', 'Supabase'],
+          also: ['Django REST Framework', 'Express', 'MySQL', 'Redis', 'JWT', 'OpenAPI', 'Webhooks', 'C#'],
+        },
+        {
+          title: 'Tempo real',
+          description: 'Chamadas de vídeo e mensagens que chegam na hora.',
+          main: ['LiveKit', 'WebRTC', 'WebSockets'],
+          also: ['Twilio', 'Django Channels'],
+        },
+        {
+          title: 'Qualidade e entrega',
+          description: 'Testes automáticos antes de cada versão ir para o ar.',
+          main: ['Playwright', 'Vitest', 'Pytest', 'Docker', 'GitHub Actions'],
+          also: ['Jest', 'MSW', 'Sentry', 'Git'],
+        },
+        {
+          title: 'Inteligência artificial',
+          description: 'Ferramentas para trabalhar com agentes de código, como o ShellNod.',
+          main: ['MCP', 'Claude Code', 'Codex'],
+          also: ['OpenCode'],
+        },
+      ],
+    },
+    experienceSection: {
+      label: 'Experiência',
+      title: 'Onde trabalho e o que já entreguei',
+      items: [
+        {
+          company: 'Grupo FRZ',
+          role: 'Desenvolvedor full stack',
+          period: 'Desde outubro de 2026',
+          products: [
+            {
+              name: 'zTeams',
+              description: 'Trabalho no produto inteiro: servidor em Python e Django, site em React e aplicativo em React Native.',
+              links: [{ label: 'Site', url: 'https://zteams.com.br/' }, { label: 'App Store', url: 'https://apps.apple.com/br/app/zteams/id6822336415' }, { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=br.com.zteams.app' }],
+            },
+            {
+              name: 'App do zSales CRM',
+              description: 'Aplicativo para Android e iPhone, em React Native e Expo.',
+              links: [{ label: 'App Store', url: 'https://apps.apple.com/br/app/zsales/id6822338190' }, { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=br.com.zsales.app' }],
+            },
+          ],
+        },
+        {
+          company: 'Febracis',
+          role: 'Desenvolvedor front-end',
+          period: 'Abril de 2025 a outubro de 2026',
+          products: [
+            {
+              name: 'zSales CRM',
+              description: 'Desenvolvi as telas do zSales na web, em React e TypeScript.',
+              links: [{ label: 'Site', url: 'https://zsales.com.br/' }],
+            },
+          ],
+        },
       ],
     },
     servicesSection: {
       label: 'Serviços',
-      title: 'Soluções que posso desenvolver para o seu negócio ou produto',
-      items: [
+      title: 'Também atendo empresas',
+      intro: 'Pela DevTech, minha marca de serviços, desenvolvo sistemas e cuido da informática do dia a dia.',
+      groups: [
         {
-          title: 'Plataformas web sob medida',
-          category: 'Full stack',
-          description: 'Aplicações com front moderno, API organizada e foco em experiência clara para o usuário.',
-          highlights: ['Arquitetura escalável', 'Fluxos claros', 'Entrega responsiva'],
+          title: 'Desenvolvimento',
+          items: [
+            { title: 'Sistemas sob medida', description: 'Um sistema feito para a rotina da sua equipe, no lugar de planilhas soltas.' },
+            { title: 'Painéis e automações', description: 'Os números em uma tela só e menos trabalho repetido à mão.' },
+            { title: 'Sites e aplicativos', description: 'Do site da empresa ao app no celular do cliente.' },
+          ],
+          link: { label: 'Pedir um orçamento', url: '#contato' },
         },
         {
-          title: 'Dashboards e integrações',
-          category: 'Dados e automação',
-          description: 'Painéis visuais, formulários inteligentes e integrações para transformar processos em fluxos simples.',
-          highlights: ['Visão operacional', 'Integrações conectadas', 'Automação de tarefas'],
-        },
-        {
-          title: 'Interfaces responsivas',
-          category: 'UI engineering',
-          description: 'Layouts pensados para desktop e mobile com desempenho, consistência visual e navegação objetiva.',
-          highlights: ['Performance visual', 'Consistência mobile', 'Navegação objetiva'],
+          title: 'Suporte de TI',
+          items: [
+            { title: 'Suporte técnico', description: 'Ajuda com computadores, impressoras e programas, a distância ou no local.' },
+            { title: 'Rede e Wi-Fi', description: 'Instalação e manutenção para reduzir quedas e lentidão.' },
+            { title: 'Backup e segurança', description: 'Cópias dos arquivos e controle de quem acessa o quê.' },
+          ],
+          link: { label: 'Conhecer a DevTech', url: 'https://danilodg.github.io/devtech-landing/?lang=pt' },
         },
       ],
     },
     projectsSection: {
       label: 'Projetos',
       title: 'Projetos reais que já desenvolvi',
-      featuredLabel: 'Projeto em destaque',
+      featuredLabel: 'Meu projeto principal',
       viewMore: 'Ver mais detalhes',
       closeModal: 'Fechar modal',
       cta: 'Quero um projeto nesse nível',
@@ -262,6 +340,22 @@ export const siteContent: Record<Language, SiteContent> = {
       previousLabel: 'Projeto anterior',
       nextLabel: 'Próximo projeto',
       items: [
+        {
+          title: 'ShellNod - central para agentes de código',
+          type: 'Em breve',
+          summary: 'Reúne Claude Code, Codex e OpenCode e chama você quando um agente pergunta ou termina.',
+          image: shellnodImage,
+          cover: shellnodCover,
+          technologies: ['Electron', 'Node.js', 'React Native', 'Expo', 'WebSockets'],
+          details: 'Estou criando o ShellNod para quem trabalha com vários agentes ao mesmo tempo. Quando o Claude Code ou o Codex pergunta, um cartão abre na tela e a resposta sai dali ou do celular. Para Windows e Linux, com app para Android.',
+          projectUrl: 'https://danilodg.github.io/shellnod/',
+          projectLabel: 'Ver site',
+          highlights: [
+            'Perguntas do Claude Code e do Codex respondidas por cartão',
+            'Todos os terminais numa tela só, em colunas ou grade',
+            'O agente continua mesmo com o programa fechado',
+          ],
+        },
         {
           title: 'Contado - finanças pessoais no celular e no computador',
           type: 'App grátis',
@@ -275,21 +369,6 @@ export const siteContent: Record<Language, SiteContent> = {
             'Compra ou Pix registrado a partir do aviso do banco',
             'Celular e computador ligados por QR',
             'Sem cadastro, sem senha do banco e com bloqueio por digital no Android',
-          ],
-        },
-        {
-          title: 'ShellNod - central para agentes de código',
-          type: 'Em breve',
-          summary: 'Reúne Claude Code, Codex e OpenCode e chama você quando um agente pergunta ou termina.',
-          image: shellnodImage,
-          technologies: ['Electron', 'Node.js', 'React Native', 'Expo', 'WebSockets'],
-          details: 'Estou criando o ShellNod para quem trabalha com vários agentes ao mesmo tempo. Quando o Claude Code ou o Codex pergunta, um cartão abre na tela e a resposta sai dali ou do celular. Para Windows e Linux, com app para Android.',
-          projectUrl: 'https://danilodg.github.io/shellnod/',
-          projectLabel: 'Ver site',
-          highlights: [
-            'Perguntas do Claude Code e do Codex respondidas por cartão',
-            'Todos os terminais numa tela só, em colunas ou grade',
-            'O agente continua mesmo com o programa fechado',
           ],
         },
         {
@@ -344,22 +423,16 @@ export const siteContent: Record<Language, SiteContent> = {
     },
     contact: {
       label: 'Contato',
-      title: 'Vamos transformar sua ideia em projeto',
-      intro: 'Se você quer tirar um projeto do papel, melhorar um sistema atual ou criar uma interface com presença mais forte, me envie uma mensagem.',
-      responseTitle: 'Resposta',
-      responseText: 'Retorno por email com alinhamento inicial e próximos passos.',
-      focusTitle: 'Foco',
-      focusText: 'Sites profissionais, sistemas web, APIs e melhorias visuais.',
-      directChannelTitle: 'Canal direto',
-      directChannelFallback: 'Configure seu email para ativar o envio real.',
+      title: 'Vamos conversar',
+      intro: 'Tem uma vaga, um projeto ou uma dúvida? Me chame por onde for mais fácil para você.',
       whatsappCta: 'Falar no WhatsApp',
-      whatsappMessage: 'Olá, Danilo! Vi seu portfólio e quero conversar sobre um projeto.',
-      emailCta: 'Enviar email',
+      whatsappMessage: 'Olá, Danilo! Vi seu portfólio e quero conversar.',
+      emailCta: 'Enviar e-mail',
       subjectValue: 'Novo contato pelo portfólio',
       formLabels: {
         name: 'Nome',
-        email: 'Email',
-        phone: 'Telefone',
+        email: 'E-mail',
+        phone: 'Telefone (opcional)',
         subject: 'Assunto',
         message: 'Mensagem',
       },
@@ -368,10 +441,10 @@ export const siteContent: Record<Language, SiteContent> = {
         email: 'voce@email.com',
         phone: '(11) 99999-9999',
         subject: 'Sobre o que você quer conversar?',
-        message: 'Me conte um pouco sobre seu projeto',
+        message: 'Conte o que você precisa',
       },
       status: {
-        idle: 'Preencha os campos para enviar sua mensagem.',
+        idle: '',
         sending: 'Enviando mensagem...',
         success: 'Mensagem enviada com sucesso. Vou te responder em breve.',
         error: 'O envio falhou. Tente novamente em alguns instantes.',
@@ -382,14 +455,10 @@ export const siteContent: Record<Language, SiteContent> = {
       submitting: 'Enviando...',
     },
     footer: {
-      label: 'Contato direto',
-      title: 'Vamos conversar sobre o seu próximo projeto',
-      description: 'Se você precisa de uma landing page, dashboard ou sistema web, eu posso te ajudar a transformar a ideia em uma entrega clara e bem resolvida.',
-      availability: 'Disponível para novos projetos e freelas',
-      whatsappMessage: 'Olá, Danilo! Vi seu portfólio e quero conversar sobre um projeto.',
+      text: 'Danilo Pontes · Desenvolvedor full stack · Belém, Pará',
     },
     stage: {
-      browserLabel: 'Projetos em produção',
+      browserLabel: 'Meus projetos',
       githubLabel: 'GitHub',
       repos: 'Repositórios',
       followers: 'Seguidores',
@@ -414,9 +483,12 @@ export const siteContent: Record<Language, SiteContent> = {
       en: 'EN',
     },
     nav: {
-      about: 'Home',
-      services: 'Services',
+      menuLabel: 'Main menu',
+      home: 'Home',
       projects: 'Projects',
+      experience: 'Experience',
+      about: 'About',
+      services: 'Services',
       contact: 'Contact',
     },
     hero: {
@@ -424,7 +496,7 @@ export const siteContent: Record<Language, SiteContent> = {
       badge: 'Available for new projects',
       role: 'Full Stack Developer',
       rotatingPrefix: 'I build',
-      rotatingWords: ['standout interfaces', 'reliable APIs', 'design systems', 'landing pages that convert'],
+      rotatingWords: ['standout interfaces', 'reliable APIs', 'design systems', 'sites that convert'],
       description: 'From layout to deploy: React, TypeScript, and Node.js to turn ideas into products with organized code and a polished feel.',
       proof: ['2 packages published on npm', 'Front-end and back-end in the same project', 'Responsive from desktop to mobile'],
       primaryCta: 'View projects',
@@ -433,60 +505,125 @@ export const siteContent: Record<Language, SiteContent> = {
     },
     about: {
       label: 'About me',
-      title: 'Custom development focused on clarity and results',
+      title: 'I take care of the whole product',
+      photoAlt: 'Photo of Danilo Pontes',
       paragraphs: [
-        'I am Danilo, a full stack developer focused on building digital products that combine strong interfaces, solid technical structure, and a smooth user experience.',
-        'I currently work as a full stack developer at Grupo FRZ, on zTeams (Python/Django back end, React front end and a React Native/Expo mobile app) and on the zSales CRM mobile app.',
-        'Outside work I maintain open source projects such as the Auralith UI component library and the create-auralith-app CLI, both published on npm.',
+        'I am Danilo, a full stack developer based in Belém, Brazil. I build the screen people use, the server behind it and the app on their phone.',
+        'At Grupo FRZ I work on zTeams and on the zSales mobile app. In my free time I build my own products: ShellNod, Contado and the Auralith UI library.',
       ],
-      items: [
-        { title: 'Front-end', description: 'React, TypeScript, responsive interfaces' },
-        { title: 'Back-end', description: 'Node.js, APIs, integrations, and business rules' },
-        { title: 'Mobile', description: 'React Native, Expo, Android and iOS apps' },
+      facts: [
+        { label: 'Now', value: 'Full stack at Grupo FRZ' },
+        { label: 'Based in', value: 'Belém, Brazil' },
+        { label: 'Main project', value: 'ShellNod' },
       ],
     },
     stackSection: {
-      label: 'Technologies',
-      title: 'Tools I work with every day',
-      intro: 'From front-end to mobile, from real-time video calls to databases: technologies I have used in real products.',
+      title: 'What I work with',
+      intro: 'Highlighted, what I use the most.',
+      alsoLabel: 'I also use',
       groups: [
-        { title: 'Front-end', items: ['React', 'TypeScript', 'JavaScript', 'Vite', 'Tailwind CSS', 'TanStack Query', 'TanStack Router', 'Zustand', 'Zod', 'Tiptap', 'React Flow', 'Three.js', 'Material UI'] },
-        { title: 'Mobile', items: ['React Native', 'Expo', 'Expo Router', 'Reanimated', 'Expo Notifications', 'EAS'] },
-        { title: 'Real-time, audio and video', items: ['LiveKit', 'WebRTC', 'Twilio', 'WebSockets', 'Django Channels', 'Redis'] },
-        { title: 'Back-end and APIs', items: ['Node.js', 'Express', 'Python', 'Django', 'Django REST Framework', 'JWT', 'OpenAPI', 'C#'] },
-        { title: 'Databases', items: ['PostgreSQL', 'MySQL', 'Supabase'] },
-        { title: 'Quality and delivery', items: ['Vitest', 'Jest', 'Playwright', 'Pytest', 'MSW', 'Docker', 'GitHub Actions', 'Sentry', 'Git'] },
-        { title: 'AI and integrations', items: ['MCP (Model Context Protocol)', 'APIs REST', 'Webhooks'] },
+        {
+          title: 'Websites and systems',
+          description: 'Fast, easy-to-use screens on desktop and mobile.',
+          main: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'TanStack Query'],
+          also: ['JavaScript', 'TanStack Router', 'Zustand', 'Zod', 'Tiptap', 'React Flow', 'Three.js', 'Material UI'],
+        },
+        {
+          title: 'Apps',
+          description: 'Apps for Android, iPhone and desktop.',
+          main: ['React Native', 'Expo', 'Electron'],
+          also: ['Expo Router', 'Reanimated', 'Expo Notifications', 'EAS', 'Capacitor'],
+        },
+        {
+          title: 'Server and data',
+          description: 'The part that stores, protects and delivers information.',
+          main: ['Python', 'Django', 'Node.js', 'PostgreSQL', 'Supabase'],
+          also: ['Django REST Framework', 'Express', 'MySQL', 'Redis', 'JWT', 'OpenAPI', 'Webhooks', 'C#'],
+        },
+        {
+          title: 'Real time',
+          description: 'Video calls and messages that arrive instantly.',
+          main: ['LiveKit', 'WebRTC', 'WebSockets'],
+          also: ['Twilio', 'Django Channels'],
+        },
+        {
+          title: 'Quality and delivery',
+          description: 'Automated tests before every release goes live.',
+          main: ['Playwright', 'Vitest', 'Pytest', 'Docker', 'GitHub Actions'],
+          also: ['Jest', 'MSW', 'Sentry', 'Git'],
+        },
+        {
+          title: 'Artificial intelligence',
+          description: 'Tools for working with coding agents, like ShellNod.',
+          main: ['MCP', 'Claude Code', 'Codex'],
+          also: ['OpenCode'],
+        },
+      ],
+    },
+    experienceSection: {
+      label: 'Experience',
+      title: 'Where I work and what I have shipped',
+      items: [
+        {
+          company: 'Grupo FRZ',
+          role: 'Full stack developer',
+          period: 'Since October 2026',
+          products: [
+            {
+              name: 'zTeams',
+              description: 'I work across the whole product: Python and Django back end, React web app and React Native mobile app.',
+              links: [{ label: 'Site', url: 'https://zteams.com.br/' }, { label: 'App Store', url: 'https://apps.apple.com/br/app/zteams/id6822336415' }, { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=br.com.zteams.app' }],
+            },
+            {
+              name: 'zSales CRM app',
+              description: 'Android and iPhone app built with React Native and Expo.',
+              links: [{ label: 'App Store', url: 'https://apps.apple.com/br/app/zsales/id6822338190' }, { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=br.com.zsales.app' }],
+            },
+          ],
+        },
+        {
+          company: 'Febracis',
+          role: 'Front-end developer',
+          period: 'April 2025 to October 2026',
+          products: [
+            {
+              name: 'zSales CRM',
+              description: 'I built the zSales web interface with React and TypeScript.',
+              links: [{ label: 'Site', url: 'https://zsales.com.br/' }],
+            },
+          ],
+        },
       ],
     },
     servicesSection: {
       label: 'Services',
-      title: 'Solutions I can build for your business or product',
-      items: [
+      title: 'I also work with companies',
+      intro: 'Through DevTech, my services brand, I build systems and take care of day-to-day IT.',
+      groups: [
         {
-          title: 'Custom web platforms',
-          category: 'Full stack',
-          description: 'Applications with modern front-end, organized APIs, and a clear user experience.',
-          highlights: ['Scalable architecture', 'Clear flows', 'Responsive delivery'],
+          title: 'Development',
+          items: [
+            { title: 'Custom systems', description: 'A system built around your team’s routine instead of scattered spreadsheets.' },
+            { title: 'Dashboards and automation', description: 'Your numbers on one screen and less repetitive manual work.' },
+            { title: 'Websites and apps', description: 'From the company website to the app on your customer’s phone.' },
+          ],
+          link: { label: 'Request a quote', url: '#contato' },
         },
         {
-          title: 'Dashboards and integrations',
-          category: 'Data and automation',
-          description: 'Visual dashboards, smart forms, and integrations that turn complex processes into simple flows.',
-          highlights: ['Operational visibility', 'Connected integrations', 'Task automation'],
-        },
-        {
-          title: 'Responsive interfaces',
-          category: 'UI engineering',
-          description: 'Layouts designed for desktop and mobile with performance, visual consistency, and clear navigation.',
-          highlights: ['Visual performance', 'Mobile consistency', 'Clear navigation'],
+          title: 'IT support',
+          items: [
+            { title: 'Technical support', description: 'Help with computers, printers and software, remotely or on site.' },
+            { title: 'Network and Wi-Fi', description: 'Setup and maintenance to reduce outages and slowdowns.' },
+            { title: 'Backup and security', description: 'File backups and control over who can access what.' },
+          ],
+          link: { label: 'Visit DevTech', url: 'https://danilodg.github.io/devtech-landing/?lang=en' },
         },
       ],
     },
     projectsSection: {
       label: 'Projects',
       title: 'Real projects I have built',
-      featuredLabel: 'Featured project',
+      featuredLabel: 'My main project',
       viewMore: 'View more details',
       closeModal: 'Close modal',
       cta: 'I want a project at this level',
@@ -498,6 +635,22 @@ export const siteContent: Record<Language, SiteContent> = {
       previousLabel: 'Previous project',
       nextLabel: 'Next project',
       items: [
+        {
+          title: 'ShellNod - a hub for coding agents',
+          type: 'Coming soon',
+          summary: 'Brings Claude Code, Codex and OpenCode together and calls you when an agent asks or finishes.',
+          image: shellnodImage,
+          cover: shellnodCover,
+          technologies: ['Electron', 'Node.js', 'React Native', 'Expo', 'WebSockets'],
+          details: 'I am building ShellNod for people who run several agents at once. When Claude Code or Codex asks something, a card opens on screen and you answer right there or from your phone. For Windows and Linux, with an Android app.',
+          projectUrl: 'https://danilodg.github.io/shellnod/',
+          projectLabel: 'View site',
+          highlights: [
+            'Claude Code and Codex questions answered from a card',
+            'Every terminal on one screen, in columns or a grid',
+            'Agents keep running even when the app is closed',
+          ],
+        },
         {
           title: 'Contado - personal finance on phone and computer',
           type: 'Free app',
@@ -511,21 +664,6 @@ export const siteContent: Record<Language, SiteContent> = {
             'Purchases and Pix transfers logged from bank notifications',
             'Phone and computer paired with a QR code',
             'No sign-up, no bank password, and fingerprint lock on Android',
-          ],
-        },
-        {
-          title: 'ShellNod - a hub for coding agents',
-          type: 'Coming soon',
-          summary: 'Brings Claude Code, Codex and OpenCode together and calls you when an agent asks or finishes.',
-          image: shellnodImage,
-          technologies: ['Electron', 'Node.js', 'React Native', 'Expo', 'WebSockets'],
-          details: 'I am building ShellNod for people who run several agents at once. When Claude Code or Codex asks something, a card opens on screen and you answer right there or from your phone. For Windows and Linux, with an Android app.',
-          projectUrl: 'https://danilodg.github.io/shellnod/',
-          projectLabel: 'View site',
-          highlights: [
-            'Claude Code and Codex questions answered from a card',
-            'Every terminal on one screen, in columns or a grid',
-            'Agents keep running even when the app is closed',
           ],
         },
         {
@@ -580,22 +718,16 @@ export const siteContent: Record<Language, SiteContent> = {
     },
     contact: {
       label: 'Contact',
-      title: 'Let us turn your idea into a project',
-      intro: 'If you want to launch a project, improve an existing system, or create an interface with stronger presence, send me a message.',
-      responseTitle: 'Response',
-      responseText: 'I reply by email with an initial alignment and next steps.',
-      focusTitle: 'Focus',
-      focusText: 'Professional websites, web systems, APIs, and visual improvements.',
-      directChannelTitle: 'Direct channel',
-      directChannelFallback: 'Configure your email to enable real submissions.',
+      title: 'Let’s talk',
+      intro: 'Have a job opening, a project or a question? Reach out whichever way is easiest for you.',
       whatsappCta: 'Chat on WhatsApp',
-      whatsappMessage: 'Hi Danilo! I found your portfolio and would like to talk about a project.',
+      whatsappMessage: 'Hi Danilo! I found your portfolio and would like to talk.',
       emailCta: 'Send an email',
       subjectValue: 'New contact from portfolio',
       formLabels: {
         name: 'Name',
         email: 'Email',
-        phone: 'Phone',
+        phone: 'Phone (optional)',
         subject: 'Subject',
         message: 'Message',
       },
@@ -604,10 +736,10 @@ export const siteContent: Record<Language, SiteContent> = {
         email: 'you@email.com',
         phone: '+1 (555) 123-4567',
         subject: 'What would you like to talk about?',
-        message: 'Tell me a bit about your project',
+        message: 'Tell me what you need',
       },
       status: {
-        idle: 'Fill in the fields to send your message.',
+        idle: '',
         sending: 'Sending message...',
         success: 'Message sent successfully. I will get back to you soon.',
         error: 'Sending failed. Please try again in a moment.',
@@ -618,11 +750,7 @@ export const siteContent: Record<Language, SiteContent> = {
       submitting: 'Sending...',
     },
     footer: {
-      label: 'Direct contact',
-      title: 'Let us talk about your next project',
-      description: 'If you need a landing page, dashboard, or web system, I can help turn your idea into a clear and polished delivery.',
-      availability: 'Available for new projects and freelance work',
-      whatsappMessage: 'Hi Danilo! I found your portfolio and would like to talk about a project.',
+      text: 'Danilo Pontes · Full stack developer · Belém, Brazil',
     },
     stage: {
       browserLabel: 'Live projects',

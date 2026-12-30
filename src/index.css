@@ -8,15 +8,8 @@
  */
 
 :root {
-  /* Gradiente de botão com texto branco: tons mais fundos que o acento para manter contraste (AA) */
-  --button-gradient: linear-gradient(120deg, #1467b8 0%, #4453d6 55%, #6a3fd0 100%);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
-}
-
-/* Marca "D partido": no tema claro o ciano inicial escurece para manter contraste. */
-[data-theme='light'] {
-  --brand-mark-start: #0ba7dc;
 }
 
 @property --angle {
@@ -37,7 +30,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent-line, #7ee7ff);
+    outline: 2px solid var(--accent-line);
     outline-offset: 3px;
   }
 }
@@ -99,6 +92,126 @@
   white-space: pre;
 }
 
+/* As frases ficam empilhadas na mesma célula: a mais alta define a altura e nada pula na troca */
+.rotating-lines {
+  display: grid;
+}
+
+.rotating-lines > * {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+
+.rotating-lines > [data-active='true'] {
+  visibility: visible;
+}
+
+/* ---------- Menu lateral em bolinhas ---------- */
+
+.rail-dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--nav-border);
+  background: var(--nav-bg);
+  color: var(--text-main);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+  cursor: pointer;
+}
+
+.rail-dot svg {
+  transition: transform 0.25s var(--ease-out);
+}
+
+.rail-dot[aria-current] {
+  border-color: transparent;
+  background: var(--button-gradient);
+  color: var(--button-text);
+}
+
+/* O nome aparece ao lado; a bolinha não muda de tamanho, então nada fecha debaixo do mouse */
+.rail-dot__label {
+  position: absolute;
+  left: calc(100% + 0.6rem);
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--nav-border);
+  background: var(--nav-bg);
+  color: var(--text-main);
+  font-size: 0.88rem;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity 0.18s ease,
+    transform 0.25s var(--ease-out);
+}
+
+.rail-dot:hover .rail-dot__label,
+.rail-dot:focus-visible .rail-dot__label,
+html[data-theme-changing] .rail-dot--theme .rail-dot__label {
+  opacity: 1;
+  transform: none;
+}
+
+.rail-dot:hover svg,
+html[data-theme-changing] .rail-dot--theme svg {
+  transform: scale(1.12);
+}
+
+/* ---------- Idioma: uma peça só, da altura das bolinhas do menu ---------- */
+
+.lang-switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, 2.75rem);
+  padding: calc(0.25rem - 1px);
+  border-radius: 999px;
+  border: 1px solid var(--nav-border);
+  background: var(--nav-bg);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+}
+
+.lang-switch__thumb {
+  position: absolute;
+  top: calc(0.25rem - 1px);
+  left: calc(0.25rem - 1px);
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  background: var(--button-gradient);
+  transition: transform 0.35s var(--ease-out);
+}
+
+.lang-switch[data-language='en'] .lang-switch__thumb {
+  transform: translateX(100%);
+}
+
+.lang-switch__option {
+  position: relative;
+  height: 2.75rem;
+  border-radius: 999px;
+  color: var(--text-soft);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.lang-switch__option:hover {
+  color: var(--text-main);
+}
+
+.lang-switch__option[aria-pressed='true'] {
+  color: var(--button-text);
+}
+
 .rotating-word {
   display: inline-block;
   background: linear-gradient(100deg, var(--accent-start), var(--accent-mid) 55%, var(--accent-end));
@@ -112,16 +225,21 @@
   width: 1.15rem;
   height: 1.15rem;
   border-radius: 999px;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 70% no-repeat,
-    linear-gradient(135deg, var(--accent-start), var(--accent-end));
+  display: grid;
+  background: var(--button-gradient);
   box-shadow: 0 0 14px var(--accent-shadow);
+}
+
+.proof-dot::after {
+  content: '';
+  background: var(--button-text);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 70% no-repeat;
 }
 
 /* Brilho que atravessa o botão principal no hover */
 .btn-shine {
   background-image: var(--button-gradient) !important;
-  color: #fff !important;
+  color: var(--button-text) !important;
   position: relative;
   overflow: hidden;
   isolation: isolate;
@@ -378,8 +496,8 @@ a.hero-stage__float:hover {
   bottom: -0.75rem;
   padding: 0.6rem 0.9rem;
   font: 500 0.75rem / 1.2 'IBM Plex Mono', monospace;
-  color: #d7e4ff;
-  background: #0a1128;
+  color: #f7f5f0;
+  background: #1d1719;
   transform: translateZ(50px);
 }
 
@@ -425,7 +543,7 @@ a.hero-stage__float:hover {
 }
 
 .hero-stage__prompt {
-  color: #6fe0ff;
+  color: #ff9f7a;
 }
 
 .hero-stage__caret {
@@ -434,7 +552,7 @@ a.hero-stage__float:hover {
   height: 0.95em;
   margin-left: 0.2rem;
   vertical-align: -2px;
-  background: #6fe0ff;
+  background: #ff9f7a;
 }
 
 @media (max-width: 639px) {
@@ -491,7 +609,7 @@ a.hero-stage__float:hover {
 .card-link--primary {
   border-color: transparent;
   background: var(--button-gradient);
-  color: #fff;
+  color: var(--button-text);
 }
 
 .card-link--ghost {
@@ -506,13 +624,6 @@ a.hero-stage__float:hover {
 }
 
 /* ---------- Tecnologias ---------- */
-
-.stack-group__title {
-  font: 600 0.72rem / 1 'IBM Plex Mono', monospace;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--accent-soft);
-}
 
 .stack-chip {
   position: relative;
@@ -531,6 +642,34 @@ a.hero-stage__float:hover {
 .stack-chip:hover {
   border-color: var(--accent-line);
   transform: translateY(-2px);
+}
+
+/* ---------- Contato ---------- */
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.9rem 1rem;
+  border-radius: 16px;
+  border: 1px solid var(--chip-border);
+  background: var(--chip-bg);
+  transition: border-color 0.2s ease;
+}
+
+.contact-link:hover {
+  border-color: var(--accent-line);
+}
+
+.contact-link__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  background: var(--button-gradient);
+  color: var(--button-text);
 }
 
 /* ---------- Cartões ---------- */
@@ -563,6 +702,46 @@ a.hero-stage__float:hover {
 .project-card:hover,
 .lift:hover {
   transform: translateY(-4px);
+}
+
+/* Projeto principal: a imagem ocupa a altura toda à esquerda; texto e botões ficam à direita.
+   O fundo é o amarelo da marca ShellNod, igual ao da imagem, para os aparelhos aparecerem inteiros. */
+.project-card--featured .project-card__media {
+  background: #ffb224;
+}
+
+.project-card--featured .project-card__media img {
+  padding: 1rem;
+  object-fit: contain;
+  object-position: center;
+}
+
+.project-card--featured .project-card__shade {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .project-card--featured {
+    --media-width: 57%;
+  }
+
+  .project-card--featured .project-card__media {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--media-width);
+    aspect-ratio: auto;
+  }
+
+  .project-card--featured .project-card__text {
+    justify-content: center;
+    margin-left: var(--media-width);
+    padding: 2rem 2rem 0;
+  }
+
+  .project-card--featured .card-links {
+    margin-left: var(--media-width);
+    padding: 1.5rem 2rem 2rem;
+  }
 }
 
 .card-conic {
@@ -672,7 +851,7 @@ a.hero-stage__float:hover {
   overflow: hidden;
   background:
     radial-gradient(circle at 30% 20%, var(--accent-shadow), transparent 55%),
-    radial-gradient(circle at 80% 90%, rgba(139, 102, 255, 0.18), transparent 50%),
+    radial-gradient(circle at 80% 90%, var(--glow-right), transparent 50%),
     var(--preview-inner-bg);
   border-right: 1px solid var(--preview-divider);
 }
@@ -814,7 +993,7 @@ a.hero-stage__float:hover {
 .project-modal__action--primary {
   border-color: transparent;
   background: var(--button-gradient);
-  color: #fff;
+  color: var(--button-text);
   box-shadow: 0 12px 30px -10px var(--accent-shadow);
 }
 
@@ -961,7 +1140,7 @@ a.hero-stage__float:hover {
     animation: rise-in 1.2s var(--ease-out) 0.35s both;
   }
 
-  html.motion-ok .rotating-word {
+  html.motion-ok [data-active='true'] > .rotating-word {
     animation: word-flip 0.6s var(--ease-out) both;
   }
 
@@ -1031,7 +1210,7 @@ a.hero-stage__float:hover {
 
   ::view-transition-old(root),
   ::view-transition-new(root) {
-    animation-duration: 420ms;
+    animation-duration: 260ms;
     animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
@@ -1195,29 +1374,13 @@ a.hero-stage__float:hover {
 }
 
 @keyframes theme-fade-out {
-  from {
-    opacity: 1;
-    filter: saturate(1) blur(0);
-    transform: scale(1);
-  }
-
   to {
     opacity: 0;
-    filter: saturate(0.9) blur(8px);
-    transform: scale(0.985);
   }
 }
 
 @keyframes theme-fade-in {
   from {
     opacity: 0;
-    filter: saturate(1.12) blur(8px);
-    transform: scale(1.015);
-  }
-
-  to {
-    opacity: 1;
-    filter: saturate(1) blur(0);
-    transform: scale(1);
   }
 }

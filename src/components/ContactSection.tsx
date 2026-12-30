@@ -20,6 +20,9 @@ const supabasePublishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY?.tr
 const supabaseContactFunction = import.meta.env.VITE_SUPABASE_CONTACT_FUNCTION?.trim() || 'contact-lead'
 
 function formatPhoneMask(value: string) {
+  // Número de outro país: deixa como a pessoa escreveu
+  if (value.trim().startsWith('+')) return value
+
   const digits = value.replace(/\D/g, '').slice(0, 11)
 
   if (digits.length <= 2) return digits
@@ -47,7 +50,8 @@ export function ContactSection({ content }: { content: SiteContent['contact'] })
     const payload = {
       name: String(formData.get('name') || ''),
       email: String(formData.get('email') || ''),
-      phone: String(formData.get('phone') || ''),
+      // A função do banco exige este campo, e o telefone é opcional no formulário
+      phone: String(formData.get('phone') || '').trim() || 'não informado',
       subject: String(formData.get('title') || ''),
       message: String(formData.get('message') || ''),
       source: 'new_portfolio',
@@ -131,50 +135,28 @@ export function ContactSection({ content }: { content: SiteContent['contact'] })
         <h2 className={sectionTitleClass}>{content.title}</h2>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-        <GlassPanel className="spotlight flex flex-col gap-3 p-4 sm:p-5" data-reveal>
-          <p className="max-w-[34rem] text-[color:var(--text-soft)]">{content.intro}</p>
-
-          <div className="grid gap-3 text-sm text-[color:var(--text-soft)]">
-            <div>
-              <span className="mb-1 block text-[color:var(--text-main)]">{content.responseTitle}</span>
-              <p>{content.responseText}</p>
-            </div>
-            <div>
-              <span className="mb-1 block text-[color:var(--text-main)]">{content.focusTitle}</span>
-              <p>{content.focusText}</p>
-            </div>
-            <div>
-              <span className="mb-2 block text-[color:var(--text-main)]">{content.directChannelTitle}</span>
-              <div className="flex flex-col gap-2">
-                <a
-                  className="inline-flex w-fit items-center gap-2 rounded-[12px] border border-[color:var(--chip-border)] bg-[var(--chip-bg)] px-3 py-2 text-[color:var(--text-main)] transition hover:-translate-y-0.5 hover:border-[color:var(--accent-line)]"
-                  href={buildWhatsAppUrl(content.whatsappMessage)}
-                  rel="noreferrer"
-                  target="_blank"
-                >
-                  <span className="text-[color:var(--accent-soft)]">
-                    <WhatsAppIcon />
-                  </span>
-                  <span>{content.whatsappCta}</span>
-                  <span className="text-[color:var(--text-muted)]">{whatsappDisplay}</span>
-                </a>
-
-                {publicEmail ? (
-                  <a
-                    className="inline-flex w-fit items-center gap-2 rounded-[12px] border border-[color:var(--chip-border)] bg-[var(--chip-bg)] px-3 py-2 text-[color:var(--text-main)] transition hover:-translate-y-0.5 hover:border-[color:var(--accent-line)]"
-                    href={`mailto:${publicEmail}`}
-                  >
-                    <span className="text-[color:var(--text-muted)]">
-                      <MailIcon />
-                    </span>
-                    <span className="break-all">{publicEmail}</span>
-                  </a>
-                ) : (
-                  <p>{content.directChannelFallback}</p>
-                )}
-              </div>
-            </div>
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start">
+        <GlassPanel className="spotlight flex flex-col gap-6 p-4 sm:p-6" data-reveal>
+          <p className="text-[1.05rem] leading-relaxed">{content.intro}</p>
+          <div className="relative z-10 grid gap-3">
+            <a className="contact-link" href={buildWhatsAppUrl(content.whatsappMessage)} rel="noreferrer" target="_blank">
+              <span className="contact-link__icon">
+                <WhatsAppIcon />
+              </span>
+              <span className="min-w-0">
+                <strong className="block font-semibold text-[color:var(--text-main)]">{content.whatsappCta}</strong>
+                <span className="block break-all text-sm">{whatsappDisplay}</span>
+              </span>
+            </a>
+            <a className="contact-link" href={`mailto:${publicEmail}`}>
+              <span className="contact-link__icon">
+                <MailIcon />
+              </span>
+              <span className="min-w-0">
+                <strong className="block font-semibold text-[color:var(--text-main)]">{content.emailCta}</strong>
+                <span className="block break-all text-sm">{publicEmail}</span>
+              </span>
+            </a>
           </div>
         </GlassPanel>
 
@@ -204,9 +186,7 @@ export function ContactSection({ content }: { content: SiteContent['contact'] })
                   const input = event.currentTarget
                   input.value = formatPhoneMask(input.value)
                 }}
-                pattern="\(\d{2}\)\s\d{4,5}-\d{4}"
                 placeholder={content.placeholders.phone}
-                required
                 type="tel"
               />
             </Input.Root>
@@ -226,16 +206,16 @@ export function ContactSection({ content }: { content: SiteContent['contact'] })
                 className={[
                   'text-sm',
                   status.type === 'success'
-                    ? 'text-emerald-300'
+                    ? 'text-[color:var(--status-success)]'
                     : status.type === 'error'
-                      ? 'text-rose-300'
+                      ? 'text-[color:var(--status-error)]'
                     : 'text-[color:var(--text-muted)]',
                 ].join(' ')}
               >
                 {status.message}
               </p>
 
-              <Button className="min-w-[132px]" disabled={isSubmitting} type="submit">
+              <Button className="btn-shine min-w-[132px]" disabled={isSubmitting} type="submit">
                 {isSubmitting ? content.submitting : content.submit}
               </Button>
             </div>

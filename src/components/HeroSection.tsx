@@ -69,11 +69,12 @@ export function HeroSection({ content, language, reducedEffects = false }: HeroS
               <span className="sr-only">
                 {hero.rotatingPrefix} {hero.rotatingWords.join(', ')}
               </span>
-              <span aria-hidden="true">
-                {hero.rotatingPrefix}{' '}
-                <span className="rotating-word" key={currentWord}>
-                  {currentWord}
-                </span>
+              <span aria-hidden="true" className="rotating-lines">
+                {hero.rotatingWords.map((word) => (
+                  <span data-active={word === currentWord ? 'true' : 'false'} key={word}>
+                    {hero.rotatingPrefix} <span className="rotating-word">{word}</span>
+                  </span>
+                ))}
               </span>
             </p>
 

@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
-import type { CSSProperties } from 'react'
+import { flushSync } from 'react-dom'
 
 import { siteContent, type Language } from './content'
 import { AboutSection } from './components/AboutSection'
 import { ContactSection } from './components/ContactSection'
+import { ExperienceSection } from './components/ExperienceSection'
 import { HeroSection } from './components/HeroSection'
 import { ProjectsSection } from './components/ProjectsSection'
 import { ServicesSection } from './components/ServicesSection'
@@ -11,12 +12,12 @@ import { SiteFooter } from './components/SiteFooter'
 import { SiteHeader } from './components/SiteHeader'
 import { StackSection } from './components/StackSection'
 import { useMotionEffects } from './motion'
+import { buildTheme, type Theme } from './theme'
 
-type Theme = 'dark' | 'light'
 type ThemeMode = Theme | 'system'
 
 type DocumentWithTransition = Document & {
-  startViewTransition?: (callback: () => void) => void
+  startViewTransition?: (callback: () => void) => { finished: Promise<void> }
 }
 
 type NavigatorWithHints = Navigator & {
@@ -72,117 +73,6 @@ function buildLanguageUrl(language: Language) {
   const url = new URL(window.location.href)
   url.searchParams.set('lang', language)
   return `${url.pathname}${url.search}${url.hash}`
-}
-
-const themes: Record<Theme, CSSProperties> = {
-  dark: {
-    '--page-bg': '#050916',
-    '--page-radial': 'rgba(37,60,148,0.45)',
-    '--page-gradient': 'linear-gradient(180deg,#040716 0%,#071028 45%,#060917 100%)',
-    '--grid-color': 'rgba(112,151,255,0.07)',
-    '--glow-left': 'rgba(72,205,255,0.34)',
-    '--glow-right': 'rgba(138,92,255,0.26)',
-    '--glow-bottom': 'rgba(68,114,255,0.24)',
-    '--glow-bottom-alt': 'rgba(54,190,255,0.18)',
-    '--text-main': '#f8fbff',
-    '--text-soft': '#c5d0ef',
-    '--text-muted': '#94a3c7',
-    '--panel-border': 'rgba(255,255,255,0.1)',
-    '--panel-bg': 'linear-gradient(180deg,rgba(17,29,73,0.94),rgba(8,14,35,0.9))',
-    '--modal-bg': '#0b132d',
-    '--modal-overlay': 'rgba(4,10,24,0.82)',
-    '--modal-image-overlay': 'linear-gradient(to_t,rgba(5,9,22,0.86),transparent_62%)',
-    '--modal-tag-bg': 'rgba(8,14,30,0.74)',
-    '--panel-shadow': 'inset 0 1px 0 rgba(255,255,255,0.08),0 28px 80px rgba(2,6,20,0.45),0 0 0 1px rgba(59,87,180,0.12)',
-    '--card-border': 'rgba(127,160,255,0.24)',
-    '--card-bg': 'linear-gradient(180deg,rgba(49,77,176,0.28),rgba(15,25,68,0.2))',
-    '--card-shadow': 'inset 0 1px 0 rgba(255,255,255,0.12),0 0 24px rgba(88,150,255,0.18),0 18px 60px rgba(7,12,32,0.38)',
-    '--chip-border': 'rgba(122,151,255,0.16)',
-    '--chip-bg': 'rgba(13,22,58,0.8)',
-    '--nav-border': 'rgba(255,255,255,0.1)',
-    '--nav-bg': 'rgba(9,16,46,0.88)',
-    '--input-border': 'rgba(255,255,255,0.1)',
-    '--input-bg': 'rgba(9,16,43,0.78)',
-    '--button-secondary-border': 'rgba(126,162,255,0.22)',
-    '--button-secondary-bg': 'rgba(8,17,43,0.72)',
-    '--button-secondary-text': '#eef4ff',
-    '--accent-soft': '#9be8ff',
-    '--accent-line': '#7ee7ff',
-    '--accent-start': '#6fe0ff',
-    '--accent-mid': '#687eff',
-    '--accent-end': '#8b66ff',
-    '--accent-shadow': 'rgba(72,133,255,0.35)',
-    '--preview-panel-border': 'rgba(160,220,255,0.18)',
-    '--preview-panel-bg': 'linear-gradient(180deg,rgba(10,18,42,0.92),rgba(7,13,30,0.88))',
-    '--preview-panel-hover-border': 'rgba(160,220,255,0.26)',
-    '--preview-panel-shadow': '0 28px 70px rgba(0,0,0,0.3)',
-    '--preview-panel-hover-shadow': '0 34px 90px rgba(0,0,0,0.36)',
-    '--preview-ambient': 'transparent',
-    '--preview-inner-border': 'rgba(190,230,255,0.1)',
-    '--preview-inner-bg': '#101a36',
-    '--preview-item-border': 'rgba(190,230,255,0.1)',
-    '--preview-item-bg': '#0e1834',
-    '--preview-divider': 'rgba(255,255,255,0.1)',
-    '--preview-chart-grid': 'rgba(255,255,255,0.08)',
-    '--preview-chart-grid-strong': 'rgba(255,255,255,0.06)',
-    '--preview-chart-line': 'rgba(111,224,255,0.96)',
-    '--preview-chart-fill-start': 'rgba(111,224,255,0.34)',
-    '--preview-chart-fill-end': 'rgba(111,224,255,0)',
-  } as CSSProperties,
-  light: {
-    '--page-bg': '#edf4ff',
-    '--page-radial': 'rgba(87,151,255,0.22)',
-    '--page-gradient': 'linear-gradient(180deg,#f9fbff 0%,#edf4ff 42%,#e4eeff 100%)',
-    '--grid-color': 'rgba(74,113,205,0.08)',
-    '--glow-left': 'rgba(98,201,255,0.2)',
-    '--glow-right': 'rgba(131,118,255,0.14)',
-    '--glow-bottom': 'rgba(94,138,255,0.16)',
-    '--glow-bottom-alt': 'rgba(70,198,255,0.12)',
-    '--text-main': '#13203f',
-    '--text-soft': '#42557d',
-    '--text-muted': '#607297',
-    '--panel-border': 'rgba(130,155,222,0.22)',
-    '--panel-bg': 'linear-gradient(180deg,rgba(255,255,255,0.96),rgba(232,240,255,0.92))',
-    '--modal-bg': '#f7faff',
-    '--modal-overlay': 'rgba(17,29,58,0.42)',
-    '--modal-image-overlay': 'linear-gradient(to_t,rgba(247,250,255,0.18),transparent_58%)',
-    '--modal-tag-bg': 'rgba(19,32,63,0.72)',
-    '--panel-shadow': 'inset 0 1px 0 rgba(255,255,255,0.8),0 24px 70px rgba(84,113,173,0.14),0 0 0 1px rgba(132,161,226,0.1)',
-    '--card-border': 'rgba(126,156,226,0.26)',
-    '--card-bg': 'linear-gradient(180deg,rgba(244,248,255,0.9),rgba(224,234,255,0.72))',
-    '--card-shadow': 'inset 0 1px 0 rgba(255,255,255,0.95),0 16px 40px rgba(90,118,170,0.14),0 0 24px rgba(133,188,255,0.14)',
-    '--chip-border': 'rgba(122,151,255,0.18)',
-    '--chip-bg': 'rgba(255,255,255,0.86)',
-    '--nav-border': 'rgba(141,166,232,0.22)',
-    '--nav-bg': 'rgba(255,255,255,0.96)',
-    '--input-border': 'rgba(126,156,226,0.2)',
-    '--input-bg': 'rgba(255,255,255,0.92)',
-    '--button-secondary-border': 'rgba(121,148,222,0.25)',
-    '--button-secondary-bg': 'rgba(255,255,255,0.88)',
-    '--button-secondary-text': '#17305f',
-    '--accent-soft': '#1b78d4',
-    '--accent-line': '#49a6ff',
-    '--accent-start': '#38bdf8',
-    '--accent-mid': '#4f7cff',
-    '--accent-end': '#7c69ff',
-    '--accent-shadow': 'rgba(88,137,255,0.24)',
-    '--preview-panel-border': 'rgba(156,184,230,0.3)',
-    '--preview-panel-bg': 'linear-gradient(180deg,rgba(255,255,255,0.95),rgba(247,250,255,0.9))',
-    '--preview-panel-hover-border': 'rgba(128,165,228,0.38)',
-    '--preview-panel-shadow': '0 24px 52px rgba(90,118,170,0.18)',
-    '--preview-panel-hover-shadow': '0 30px 68px rgba(90,118,170,0.22)',
-    '--preview-ambient': 'transparent',
-    '--preview-inner-border': 'rgba(156,184,230,0.24)',
-    '--preview-inner-bg': '#f8fbff',
-    '--preview-item-border': 'rgba(156,184,230,0.2)',
-    '--preview-item-bg': '#ffffff',
-    '--preview-divider': 'rgba(156,184,230,0.28)',
-    '--preview-chart-grid': 'rgba(255,255,255,0.95)',
-    '--preview-chart-grid-strong': 'rgba(156,184,230,0.32)',
-    '--preview-chart-line': 'rgba(56,189,248,0.92)',
-    '--preview-chart-fill-start': 'rgba(255,255,255,0.92)',
-    '--preview-chart-fill-end': 'rgba(56,189,248,0.06)',
-  } as CSSProperties,
 }
 
 function getSystemTheme(): Theme {
@@ -299,22 +189,7 @@ function App() {
     trackPageView()
   }, [content.meta.title, language])
 
-  const themeStyle = useMemo(() => ({
-    ...themes[theme],
-    ...(reducedEffects
-      ? {
-          '--panel-shadow': theme === 'dark'
-            ? 'inset 0 1px 0 rgba(255,255,255,0.06),0 20px 44px rgba(2,6,20,0.26),0 0 0 1px rgba(59,87,180,0.1)'
-            : 'inset 0 1px 0 rgba(255,255,255,0.84),0 16px 34px rgba(90,118,170,0.1),0 0 0 1px rgba(132,161,226,0.08)',
-          '--card-shadow': theme === 'dark'
-            ? 'inset 0 1px 0 rgba(255,255,255,0.08),0 12px 32px rgba(7,12,32,0.24)'
-            : 'inset 0 1px 0 rgba(255,255,255,0.95),0 12px 28px rgba(90,118,170,0.1)',
-          '--preview-panel-shadow': theme === 'dark' ? '0 18px 38px rgba(0,0,0,0.22)' : '0 16px 34px rgba(90,118,170,0.14)',
-          '--preview-panel-hover-shadow': theme === 'dark' ? '0 22px 44px rgba(0,0,0,0.26)' : '0 20px 40px rgba(90,118,170,0.16)',
-          '--accent-shadow': theme === 'dark' ? 'rgba(72,133,255,0.22)' : 'rgba(88,137,255,0.18)',
-        }
-      : {}),
-  }), [reducedEffects, theme])
+  const themeStyle = useMemo(() => buildTheme(theme, reducedEffects), [theme, reducedEffects])
 
   function handleThemeChange(nextThemeMode: ThemeMode) {
     if (nextThemeMode === themeMode) {
@@ -325,9 +200,13 @@ function App() {
     const documentWithTransition = document as DocumentWithTransition
 
     if (canAnimate && documentWithTransition.startViewTransition) {
-      documentWithTransition.startViewTransition(() => {
-        setThemeMode(nextThemeMode)
-      })
+      // Durante a troca o navegador cobre a página e o botão perde o mouse: este sinal o mantém aberto.
+      const root = document.documentElement
+      root.dataset.themeChanging = 'true'
+      const release = () => window.setTimeout(() => delete root.dataset.themeChanging, 150)
+      documentWithTransition
+        .startViewTransition(() => flushSync(() => setThemeMode(nextThemeMode)))
+        .finished.then(release, release)
       return
     }
 
@@ -345,7 +224,7 @@ function App() {
 
   return (
     <div
-      className="relative min-h-screen bg-[var(--page-bg)] text-[color:var(--text-soft)] [font-family:Outfit,Segoe_UI,sans-serif] transition-colors duration-300"
+      className="relative min-h-screen bg-[var(--page-bg)] text-[color:var(--text-soft)] [font-family:Outfit,Segoe_UI,sans-serif]"
       data-theme={theme}
       data-theme-mode={themeMode}
       data-performance={reducedEffects ? 'reduced' : 'default'}
@@ -380,9 +259,11 @@ function App() {
 
         <main>
           <HeroSection content={content} language={language} reducedEffects={reducedEffects} />
-          <AboutSection content={content.about} />
-          <StackSection content={content.stackSection} />
           <ProjectsSection content={content.projectsSection} />
+          <ExperienceSection content={content.experienceSection} />
+          <AboutSection content={content.about}>
+            <StackSection content={content.stackSection} />
+          </AboutSection>
           <ServicesSection content={content.servicesSection} />
           <ContactSection content={content.contact} />
         </main>
