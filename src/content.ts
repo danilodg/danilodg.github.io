@@ -347,7 +347,7 @@ export const siteContent: Record<Language, SiteContent> = {
           image: shellnodImage,
           cover: shellnodCover,
           technologies: ['Electron', 'Node.js', 'React Native', 'Expo', 'WebSockets'],
-          details: 'Estou criando o ShellNod para quem trabalha com vários agentes ao mesmo tempo. Quando o Claude Code ou o Codex pergunta, um cartão abre na tela e a resposta sai dali ou do celular. Para Windows e Linux, com app para Android.',
+          details: 'Estou criando o ShellNod para quem trabalha com vários agentes ao mesmo tempo. Quando o Claude Code ou o Codex pergunta, um cartão abre na tela e você responde ali. Primeiro no computador (Windows e Linux); celular em breve.',
           projectUrl: 'https://danilodg.github.io/shellnod/',
           projectLabel: 'Ver site',
           highlights: [
@@ -642,7 +642,7 @@ export const siteContent: Record<Language, SiteContent> = {
           image: shellnodImage,
           cover: shellnodCover,
           technologies: ['Electron', 'Node.js', 'React Native', 'Expo', 'WebSockets'],
-          details: 'I am building ShellNod for people who run several agents at once. When Claude Code or Codex asks something, a card opens on screen and you answer right there or from your phone. For Windows and Linux, with an Android app.',
+          details: 'I am building ShellNod for people who run several agents at once. When Claude Code or Codex asks something, a card opens on screen and you answer right there. Desktop first (Windows and Linux); phone coming soon.',
           projectUrl: 'https://danilodg.github.io/shellnod/',
           projectLabel: 'View site',
           highlights: [
